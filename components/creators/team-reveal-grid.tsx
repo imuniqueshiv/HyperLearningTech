@@ -34,8 +34,10 @@ export interface TeamRevealMember {
   socials?: TeamRevealSocials;
 }
 
-export interface TeamRevealGridProps
-  extends Omit<React.ComponentPropsWithoutRef<"section">, "title"> {
+export interface TeamRevealGridProps extends Omit<
+  React.ComponentPropsWithoutRef<"section">,
+  "title"
+> {
   eyebrow?: string;
   title?: string;
   titleHighlight?: string;
@@ -77,7 +79,14 @@ function InstagramColorIcon({ className }: { className?: string }) {
           <stop offset="90%" stopColor="#285AEB" />
         </radialGradient>
       </defs>
-      <rect width="20" height="20" x="2" y="2" rx="5.5" fill={`url(#${gradId})`} />
+      <rect
+        width="20"
+        height="20"
+        x="2"
+        y="2"
+        rx="5.5"
+        fill={`url(#${gradId})`}
+      />
       <circle
         cx="12"
         cy="12"
@@ -98,26 +107,14 @@ function GmailColorIcon({ className }: { className?: string }) {
       className={cn("h-4 w-4", className)}
       aria-hidden="true"
     >
-      <path
-        fill="#4285F4"
-        d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5H7v-8.4L3 8.1z"
-      />
-      <path
-        fill="#34A853"
-        d="M17 19.5h2.5A1.5 1.5 0 0 0 21 18V7.5l-4 3v9z"
-      />
+      <path fill="#4285F4" d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5H7v-8.4L3 8.1z" />
+      <path fill="#34A853" d="M17 19.5h2.5A1.5 1.5 0 0 0 21 18V7.5l-4 3v9z" />
       <path
         fill="#FBBC05"
         d="M17 10.5V19.5h0V10.5l4-3V6a1.5 1.5 0 0 0-2.4-1.2L17 6z"
       />
-      <path
-        fill="#EA4335"
-        d="M7 11.1V6l5 3.75L17 6v5.1l-5 3.75z"
-      />
-      <path
-        fill="#C5221F"
-        d="M3 7.5V6a1.5 1.5 0 0 1 2.4-1.2L7 6v4.5z"
-      />
+      <path fill="#EA4335" d="M7 11.1V6l5 3.75L17 6v5.1l-5 3.75z" />
+      <path fill="#C5221F" d="M3 7.5V6a1.5 1.5 0 0 1 2.4-1.2L7 6v4.5z" />
     </svg>
   );
 }
@@ -133,7 +130,7 @@ function Portrait({
     <div
       className={cn(
         "relative w-full overflow-hidden rounded-xl bg-slate-200/70 transition-[height,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none dark:bg-slate-800/60",
-        active ? "h-48 sm:h-52" : "h-36 sm:h-40",
+        active ? "h-48 sm:h-52" : "h-36 sm:h-40"
       )}
     >
       {member.image ? (
@@ -145,7 +142,7 @@ function Portrait({
           draggable={false}
           className={cn(
             "h-full w-full object-cover transition-[filter,transform] duration-500 ease-out motion-reduce:transition-none",
-            active ? "scale-[1.03] grayscale-0" : "scale-100 grayscale",
+            active ? "scale-[1.03] grayscale-0" : "scale-100 grayscale"
           )}
           style={{ objectPosition: member.imagePosition ?? "center top" }}
         />
@@ -162,7 +159,7 @@ function Portrait({
           className={cn(
             "pointer-events-none absolute right-2.5 top-2.5 z-20 flex items-center gap-1.5 rounded-full border border-white/20 bg-slate-950/60 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md transition-all duration-300",
             active &&
-              "border-[color-mix(in_srgb,var(--team-accent)_60%,transparent)] bg-slate-950/75",
+              "border-[color-mix(in_srgb,var(--team-accent)_60%,transparent)] bg-slate-950/75"
           )}
         >
           <span
@@ -192,14 +189,14 @@ export function TeamRevealGrid({
 }: TeamRevealGridProps) {
   const firstMemberId = members[0]?.id ?? null;
   const [internalActiveId, setInternalActiveId] = useState<string | null>(
-    defaultActiveMemberId === undefined ? firstMemberId : defaultActiveMemberId,
+    defaultActiveMemberId === undefined ? firstMemberId : defaultActiveMemberId
   );
   const [interacting, setInteracting] = useState(false);
   const isControlled = activeMemberId !== undefined;
 
   const memberIds = useMemo(
     () => new Set(members.map((member) => member.id)),
-    [members],
+    [members]
   );
   const requestedActiveId = isControlled ? activeMemberId : internalActiveId;
   const resolvedActiveId =
@@ -212,21 +209,24 @@ export function TeamRevealGrid({
       if (!isControlled) setInternalActiveId(memberId);
       onActiveMemberChange?.(memberId);
     },
-    [isControlled, onActiveMemberChange],
+    [isControlled, onActiveMemberChange]
   );
 
   useEffect(() => {
     if (!autoPlay || interacting || members.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const timer = window.setInterval(() => {
-      const currentIndex = members.findIndex(
-        (member) => member.id === resolvedActiveId,
-      );
-      const nextIndex =
-        currentIndex < 0 ? 0 : (currentIndex + 1) % members.length;
-      selectMember(members[nextIndex]?.id ?? null);
-    }, Math.max(rotationInterval, 1400));
+    const timer = window.setInterval(
+      () => {
+        const currentIndex = members.findIndex(
+          (member) => member.id === resolvedActiveId
+        );
+        const nextIndex =
+          currentIndex < 0 ? 0 : (currentIndex + 1) % members.length;
+        selectMember(members[nextIndex]?.id ?? null);
+      },
+      Math.max(rotationInterval, 1400)
+    );
 
     return () => window.clearInterval(timer);
   }, [
@@ -242,7 +242,7 @@ export function TeamRevealGrid({
     <section
       className={cn(
         "relative w-full overflow-x-hidden pt-8 pb-6 lg:pt-10 lg:pb-8",
-        className,
+        className
       )}
       {...props}
     >
@@ -299,7 +299,7 @@ export function TeamRevealGrid({
                   "group relative flex flex-col overflow-hidden rounded-2xl border bg-slate-50/90 p-3 backdrop-blur-2xl transition-colors duration-300 motion-reduce:transition-none dark:bg-slate-900/45",
                   active
                     ? "border-[color-mix(in_srgb,var(--team-accent)_60%,transparent)] shadow-[0_6px_24px_rgb(0,0,0,0.05)] dark:shadow-none"
-                    : "border-slate-200 shadow-[0_6px_24px_rgb(0,0,0,0.05)] dark:border-white/10 dark:shadow-none",
+                    : "border-slate-200 shadow-[0_6px_24px_rgb(0,0,0,0.05)] dark:border-white/10 dark:shadow-none"
                 )}
               >
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent dark:via-white/20" />
@@ -330,7 +330,7 @@ export function TeamRevealGrid({
                           "h-2 w-2 shrink-0 rounded-full transition-colors duration-300",
                           active
                             ? "bg-[var(--team-accent)]"
-                            : "bg-slate-300 dark:bg-slate-600",
+                            : "bg-slate-300 dark:bg-slate-600"
                         )}
                       />
                     </div>
@@ -340,7 +340,7 @@ export function TeamRevealGrid({
                         "mt-0.5 text-[10.5px] font-semibold uppercase tracking-[0.07em] transition-colors duration-300",
                         active
                           ? "text-[var(--team-accent)]"
-                          : "text-slate-500 dark:text-slate-400",
+                          : "text-slate-500 dark:text-slate-400"
                       )}
                     >
                       {member.role}
@@ -353,7 +353,7 @@ export function TeamRevealGrid({
                         "grid transition-[grid-template-rows,opacity,margin] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
                         active
                           ? "mt-2.5 grid-rows-[1fr] opacity-100"
-                          : "mt-0 grid-rows-[0fr] opacity-0",
+                          : "mt-0 grid-rows-[0fr] opacity-0"
                       )}
                     >
                       <div className="overflow-hidden">
