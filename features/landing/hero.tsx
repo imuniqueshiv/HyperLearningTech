@@ -1130,7 +1130,7 @@ export default function Hero() {
         </div>
       </section>
       <AnnouncementPopup
-        imageSrc="/Winter%20Hackathon%20Special%20Awards%20Poster.png"
+        imageSrc="/Hyper_Learning_Tech_Winter_Hackathon_2026.png"
         imageAlt="HyperLearningTech Winter Hackathon 2026"
         registrationUrl="https://hackathon.hyperlearningtech.in"
         delayMs={2000}
