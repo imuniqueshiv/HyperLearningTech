@@ -17,7 +17,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { branches } from "@/lib/data/branches";
-import { cn } from "@/lib/utils";
 
 const branchIcons: Partial<Record<string, LucideIcon>> = {
   common: BookOpen,
@@ -71,16 +70,9 @@ export default function BranchGrid() {
         >
           {sortedBranches.map((branch) => {
             const Icon = branchIcons[branch.id] ?? BookOpen;
-            const isCommon = branch.id === "common";
             const content = (
               <>
-                <span
-                  className={cn(
-                    "grid size-9 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 group-hover:text-blue-700 group-focus-visible:text-blue-700 sm:size-11 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:group-hover:text-blue-300 dark:group-focus-visible:text-blue-300",
-                    isCommon &&
-                      "border-blue-200 text-blue-700 dark:border-blue-400/25 dark:bg-blue-500/15 dark:text-blue-300"
-                  )}
-                >
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 group-hover:text-blue-700 group-focus-visible:text-blue-700 sm:size-11 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:group-hover:text-blue-300 dark:group-focus-visible:text-blue-300">
                   <Icon
                     aria-hidden="true"
                     className="size-[18px]"
@@ -107,12 +99,7 @@ export default function BranchGrid() {
                   <Link
                     prefetch={false}
                     href={`/rgpv/${branch.slug}`}
-                    className={cn(
-                      rowClassName,
-                      "group relative transition-colors hover:bg-blue-50/70 focus-visible:z-10 focus-visible:bg-blue-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none dark:hover:bg-blue-500/10 dark:focus-visible:bg-blue-500/10 dark:focus-visible:outline-blue-400",
-                      isCommon &&
-                        "bg-blue-50 before:absolute before:inset-y-3 before:start-0 before:w-0.5 before:rounded-full before:bg-blue-600 hover:bg-blue-100/70 dark:bg-blue-500/10 dark:before:bg-blue-400 dark:hover:bg-blue-500/15"
-                    )}
+                    className={`${rowClassName} group relative transition-colors hover:bg-blue-50/70 focus-visible:z-10 focus-visible:bg-blue-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none dark:hover:bg-blue-500/10 dark:focus-visible:bg-blue-500/10 dark:focus-visible:outline-blue-400`}
                   >
                     {content}
                     <span
