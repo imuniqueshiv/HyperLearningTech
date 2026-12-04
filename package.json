@@ -7,7 +7,7 @@
     "cms": "CMS_LOCAL_MODE=true next dev -H 127.0.0.1 -p 3000",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
