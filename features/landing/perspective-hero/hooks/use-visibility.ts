@@ -6,7 +6,10 @@ import { useEffect, useState, type RefObject } from "react";
  * Tracks whether a target element is intersecting the viewport AND the browser tab is visible.
  * Ensures WebGL rendering and demo timers suspend when offscreen or backgrounded.
  */
-export function useVisibility(ref: RefObject<Element | null>, threshold = 0.08) {
+export function useVisibility(
+  ref: RefObject<Element | null>,
+  threshold = 0.08
+) {
   const [inView, setInView] = useState(true);
   const [tabVisible, setTabVisible] = useState(true);
 

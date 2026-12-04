@@ -17,7 +17,11 @@ export interface CanvasActions {
   turn: (direction: number) => void;
 }
 
-export type ModelTransitionPhase = "ACTIVE" | "EXITING" | "SWAPPING" | "ENTERING";
+export type ModelTransitionPhase =
+  | "ACTIVE"
+  | "EXITING"
+  | "SWAPPING"
+  | "ENTERING";
 
 interface ScientificCanvasProps {
   targetIndex: number;
@@ -81,7 +85,13 @@ export function ScientificCanvas({
       onUserOrbit,
       onStatusChange,
     };
-  }, [onSelectPart, onModelInstalled, onPhaseChange, onUserOrbit, onStatusChange]);
+  }, [
+    onSelectPart,
+    onModelInstalled,
+    onPhaseChange,
+    onUserOrbit,
+    onStatusChange,
+  ]);
 
   useEffect(() => {
     runtimeRef.current = {
@@ -94,7 +104,15 @@ export function ScientificCanvas({
       reduced: reducedMotion,
     };
     wakeRef.current?.();
-  }, [targetIndex, selectedPart, mode, modeNonce, playing, isVisible, reducedMotion]);
+  }, [
+    targetIndex,
+    selectedPart,
+    mode,
+    modeNonce,
+    playing,
+    isVisible,
+    reducedMotion,
+  ]);
 
   useEffect(() => {
     const container = hostRef.current;
@@ -119,7 +137,8 @@ export function ScientificCanvas({
     const lowCores =
       typeof navigator.hardwareConcurrency === "number" &&
       navigator.hardwareConcurrency <= 4;
-    const quality: ModelQuality = coarsePointer || lowCores ? "low" : "standard";
+    const quality: ModelQuality =
+      coarsePointer || lowCores ? "low" : "standard";
     const maxDpr = coarsePointer ? 1.25 : lowCores ? 1.35 : 1.65;
 
     let disposed = false;
@@ -398,7 +417,13 @@ export function ScientificCanvas({
           r.targetIndex === activeModelIdx ? r.mode : activeMode;
         const effectiveNonce =
           r.targetIndex === activeModelIdx ? r.modeNonce : 0;
-        model.update(elapsed, modelTransition, effectiveMode, effectiveNonce, dt);
+        model.update(
+          elapsed,
+          modelTransition,
+          effectiveMode,
+          effectiveNonce,
+          dt
+        );
 
         if (r.playing && !dragging && !userAdjustedCamera && phase === "idle") {
           const meta = LAB_MODELS[activeModelIdx] ?? LAB_MODELS[0];

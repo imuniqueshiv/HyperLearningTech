@@ -5,10 +5,16 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronDown, FileText } from "lucide-react";
 import { VERIFIED_PYQS } from "../demo-data";
 
-const EXAM_FILTERS = ["All", "December 2024", "June 2024", "December 2023"] as const;
+const EXAM_FILTERS = [
+  "All",
+  "December 2024",
+  "June 2024",
+  "December 2023",
+] as const;
 
 export function PyqScene() {
-  const [examFilter, setExamFilter] = useState<(typeof EXAM_FILTERS)[number]>("All");
+  const [examFilter, setExamFilter] =
+    useState<(typeof EXAM_FILTERS)[number]>("All");
   const [selectedId, setSelectedId] = useState(VERIFIED_PYQS[0].id);
   const [showMobileOutline, setShowMobileOutline] = useState(false);
 

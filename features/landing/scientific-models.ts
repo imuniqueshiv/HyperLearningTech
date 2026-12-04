@@ -554,7 +554,7 @@ function buildGearGeometry(
   for (let i = 0; i < teeth; i++) {
     const a0 = i * step;
     const a1 = a0 + step * 0.16;
-    const a2 = a0 + step * 0.30;
+    const a2 = a0 + step * 0.3;
     const a3 = a0 + step * 0.52;
     const a4 = a0 + step * 0.66;
 
@@ -615,7 +615,11 @@ export function buildModel(
       root.add(nucleus);
 
       const segs = quality === "low" ? 20 : 30;
-      const sphereGeo = new THREE.SphereGeometry(0.22, segs, Math.round(segs * 0.75));
+      const sphereGeo = new THREE.SphereGeometry(
+        0.22,
+        segs,
+        Math.round(segs * 0.75)
+      );
       const protonMat = mat(0xc47b66, 0.08, 0.42);
       const neutronMat = mat(0x7d97a6, 0.12, 0.46);
 
@@ -651,7 +655,11 @@ export function buildModel(
         const y = 1 - (2 * (i + 0.5)) / 8;
         const r = Math.sqrt(Math.max(0, 1 - y * y));
         const a = i * 2.399963 + 0.4;
-        const dir = new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a)).normalize();
+        const dir = new THREE.Vector3(
+          r * Math.cos(a),
+          y,
+          r * Math.sin(a)
+        ).normalize();
         const rest = dir.clone().multiplyScalar(0.48);
         const isProton = i % 2 === 0;
         const m = addMesh(
@@ -681,7 +689,11 @@ export function buildModel(
         // Box-Muller-like soft radial falloff around 1s (0.86) and 2s/2p (1.55)
         const spread = (random() + random() - 1) * (isInner ? 0.24 : 0.42);
         const radius = (isInner ? 0.88 : 1.56) + spread;
-        points.push(radius * r * Math.cos(a), radius * y, radius * r * Math.sin(a));
+        points.push(
+          radius * r * Math.cos(a),
+          radius * y,
+          radius * r * Math.sin(a)
+        );
         color
           .set(isInner ? 0xb8d4cc : 0x8fb6c4)
           .multiplyScalar(0.68 + random() * 0.32);
@@ -689,8 +701,14 @@ export function buildModel(
       }
 
       const cloudGeo = new THREE.BufferGeometry();
-      cloudGeo.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
-      cloudGeo.setAttribute("color", new THREE.Float32BufferAttribute(cloudColors, 3));
+      cloudGeo.setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(points, 3)
+      );
+      cloudGeo.setAttribute(
+        "color",
+        new THREE.Float32BufferAttribute(cloudColors, 3)
+      );
       const dotTex = createSoftDotTexture();
       const cloudMat = new THREE.PointsMaterial({
         size: 0.056,
@@ -799,8 +817,15 @@ export function buildModel(
         2,
         0.38
       );
-      addCircleRing(axesGroup, 1.55, 0x6f7f77, 2, Math.PI / 2, 0.2, 72).position.y =
-        -1.35;
+      addCircleRing(
+        axesGroup,
+        1.55,
+        0x6f7f77,
+        2,
+        Math.PI / 2,
+        0.2,
+        72
+      ).position.y = -1.35;
 
       // Parametric curve tracer sphere showing u-parameter traversal
       const tracer = addMesh(
@@ -943,7 +968,8 @@ export function buildModel(
       update = (t, transition, mode, _nonce, dt) => {
         const eased = smoothstep(transition);
         const targetK = mode === "high" ? 7.6 : 4.6;
-        const targetA = mode === "high_amp" ? 0.96 : mode === "high" ? 0.68 : 0.74;
+        const targetA =
+          mode === "high_amp" ? 0.96 : mode === "high" ? 0.68 : 0.74;
         const alpha = Math.min(1, (dt || 0.016) * 6);
         curK += (targetK - curK) * alpha;
         curA += (targetA - curA) * alpha;
@@ -973,7 +999,8 @@ export function buildModel(
           bStems.setXYZ(i * 2, x, 0, 0);
           bStems.setXYZ(i * 2 + 1, x, 0, val);
 
-          const tipScale = Math.abs(val) < 0.08 ? 0 : Math.min(1, Math.abs(val) * 3);
+          const tipScale =
+            Math.abs(val) < 0.08 ? 0 : Math.min(1, Math.abs(val) * 3);
           dummy.position.set(x, val, 0);
           dummy.rotation.set(val >= 0 ? 0 : Math.PI, 0, 0);
           dummy.scale.setScalar(tipScale);
@@ -1011,8 +1038,13 @@ export function buildModel(
       );
       board.position.y = 0;
 
-      const traceCoords: { x1: number; z1: number; x2: number; z2: number; z3: number }[] =
-        [];
+      const traceCoords: {
+        x1: number;
+        z1: number;
+        x2: number;
+        z2: number;
+        z3: number;
+      }[] = [];
       for (let i = 0; i < 16; i++) {
         const x = (i - 7.5) * 0.13;
         addLine(
@@ -1037,7 +1069,13 @@ export function buildModel(
           2,
           0.82
         );
-        traceCoords.push({ x1: x, z1: -0.96, x2: x * 0.62, z2: -0.78, z3: -0.48 });
+        traceCoords.push({
+          x1: x,
+          z1: -0.96,
+          x2: x * 0.62,
+          z2: -0.78,
+          z3: -0.48,
+        });
         traceCoords.push({ x1: x, z1: 0.96, x2: x * 0.62, z2: 0.78, z3: 0.48 });
       }
 
@@ -1116,7 +1154,8 @@ export function buildModel(
       update = (t, transition, mode, _nonce, dt) => {
         const eased = smoothstep(transition);
         const targetExplode = mode === "assembled" ? 0.05 : 1.0;
-        explodeFactor += (targetExplode - explodeFactor) * Math.min(1, (dt || 0.016) * 6);
+        explodeFactor +=
+          (targetExplode - explodeFactor) * Math.min(1, (dt || 0.016) * 6);
 
         const breath =
           mode === "assembled"
@@ -1233,10 +1272,10 @@ export function buildModel(
       addMesh(root, poleGeo, poleMat, 1, 0, R, 0);
       addMesh(root, poleGeo, poleMat, 1, 0, -R, 0);
 
-      const lbl0 = createTextSprite("|0⟩", "#e2eae3", 0.30);
+      const lbl0 = createTextSprite("|0⟩", "#e2eae3", 0.3);
       lbl0.position.set(0, R + 0.34, 0);
       lbl0.userData.part = 1;
-      const lbl1 = createTextSprite("|1⟩", "#e2eae3", 0.30);
+      const lbl1 = createTextSprite("|1⟩", "#e2eae3", 0.3);
       lbl1.position.set(0, -R - 0.34, 0);
       lbl1.userData.part = 1;
       const lblX = createTextSprite("X", "#b8c7be", 0.25);
@@ -1335,7 +1374,10 @@ export function buildModel(
         } else if (gateProgress < 1) {
           gateProgress = Math.min(1, gateProgress + (dt || 0.016) / 0.72);
           const angle = Math.PI * smoothstep(gateProgress);
-          currentState.copy(startState).applyAxisAngle(rotAxis, angle).normalize();
+          currentState
+            .copy(startState)
+            .applyAxisAngle(rotAxis, angle)
+            .normalize();
         }
 
         tmpVec.copy(currentState).normalize();
@@ -1424,7 +1466,7 @@ export function buildModel(
     case 6: {
       rotating = false;
       const r1 = 0.72;
-      const r2 = 1.20;
+      const r2 = 1.2;
       const x1 = -1.04;
       const x2 = 0.88; // exact center distance r1 + r2 = 1.92
 
@@ -1491,7 +1533,8 @@ export function buildModel(
       update = (t, transition, mode, _nonce, dt) => {
         const eased = smoothstep(transition);
         const targetExplode = mode === "exploded" ? 1 : 0;
-        explodedMix += (targetExplode - explodedMix) * Math.min(1, (dt || 0.016) * 6);
+        explodedMix +=
+          (targetExplode - explodedMix) * Math.min(1, (dt || 0.016) * 6);
 
         const zAssembly = (1 - eased) * 0.9;
         gear1Group.position.z = zAssembly + explodedMix * 0.55;

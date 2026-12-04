@@ -10,8 +10,7 @@ import { PyqScene } from "./scenes/pyq-scene";
 import type { HeroSceneId, SceneDefinition } from "./types";
 
 const ScientificScene = dynamic(
-  () =>
-    import("./scenes/scientific-scene").then((mod) => mod.ScientificScene),
+  () => import("./scenes/scientific-scene").then((mod) => mod.ScientificScene),
   {
     ssr: false,
     loading: () => (

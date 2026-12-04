@@ -133,7 +133,10 @@ export default function Testimonials() {
             {/* Restrained Rating Summary & Desktop Playback Control */}
             <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-end">
               <div className="inline-flex items-center gap-2.5 rounded-[10px] border border-[var(--landing-border)] bg-[var(--landing-surface)] px-3 py-1.5 sm:gap-3 sm:px-3.5 sm:py-2">
-                <div className="flex items-center gap-0.5 sm:gap-1" aria-hidden="true">
+                <div
+                  className="flex items-center gap-0.5 sm:gap-1"
+                  aria-hidden="true"
+                >
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
@@ -157,10 +160,15 @@ export default function Testimonials() {
                 type="button"
                 onClick={() => setIsPaused((prev) => !prev)}
                 className="hidden h-[38px] w-[38px] items-center justify-center rounded-[10px] border border-[var(--landing-border)] bg-[var(--landing-surface)] text-[var(--landing-text-secondary)] transition-colors duration-200 hover:border-[#C8CDD6] hover:bg-[var(--landing-surface-subtle)] hover:text-[var(--landing-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:hover:border-[#383C46] dark:focus-visible:ring-white/40 md:inline-flex"
-                aria-label={isPaused ? "Play testimonials" : "Pause testimonials"}
+                aria-label={
+                  isPaused ? "Play testimonials" : "Pause testimonials"
+                }
               >
                 {isPaused ? (
-                  <Play className="h-3.5 w-3.5 translate-x-[1px]" aria-hidden="true" />
+                  <Play
+                    className="h-3.5 w-3.5 translate-x-[1px]"
+                    aria-hidden="true"
+                  />
                 ) : (
                   <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
@@ -189,7 +197,10 @@ export default function Testimonials() {
                         <Quote className="h-3.5 w-3.5" aria-hidden="true" />
                       </div>
 
-                      <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+                      <div
+                        className="flex gap-0.5"
+                        aria-label="5 out of 5 stars"
+                      >
                         {[...Array(5)].map((_, starIdx) => (
                           <Star
                             key={starIdx}
@@ -276,7 +287,10 @@ export default function Testimonials() {
                           <Quote className="h-3.5 w-3.5" aria-hidden="true" />
                         </div>
 
-                        <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+                        <div
+                          className="flex gap-0.5"
+                          aria-label="5 out of 5 stars"
+                        >
                           {[...Array(5)].map((_, idx) => (
                             <Star
                               key={idx}

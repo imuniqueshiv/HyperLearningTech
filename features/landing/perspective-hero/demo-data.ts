@@ -213,7 +213,8 @@ export const STUDY_UNIT_DEMOS: readonly StudyUnitDemo[] = [
     title: "Binary Search & AVL Trees",
     subtitle: "Height-balanced hierarchical search structures",
     keyEquation: "BF(v) = height(v.left) − height(v.right) ∈ {−1, 0, +1}",
-    equationCaption: "AVL invariant maintains O(log₂ n) worst-case lookup depth",
+    equationCaption:
+      "AVL invariant maintains O(log₂ n) worst-case lookup depth",
     notes: [
       "Binary Search Tree property: left subtree keys < node.key < right subtree keys.",
       "Maximum nodes in a binary tree of height h equals 2^(h + 1) − 1.",
@@ -223,15 +224,18 @@ export const STUDY_UNIT_DEMOS: readonly StudyUnitDemo[] = [
     keyTerms: [
       {
         term: "Balance Factor",
-        detail: "Height difference between left and right subtrees; rebalanced when |BF| > 1.",
+        detail:
+          "Height difference between left and right subtrees; rebalanced when |BF| > 1.",
       },
       {
         term: "Tree Rotations",
-        detail: "Local LL, RR, LR, RL transformations preserving inorder sequence.",
+        detail:
+          "Local LL, RR, LR, RL transformations preserving inorder sequence.",
       },
       {
         term: "B+ Tree Indexing",
-        detail: "Multi-way balanced leaves linked sequentially for disk-page range queries.",
+        detail:
+          "Multi-way balanced leaves linked sequentially for disk-page range queries.",
       },
     ],
     weightage: "High Priority · 8 hrs",
@@ -245,7 +249,8 @@ export const STUDY_UNIT_DEMOS: readonly StudyUnitDemo[] = [
     title: "Graphs & Shortest Paths",
     subtitle: "BFS, DFS, Minimum Spanning Trees & Dijkstra",
     keyEquation: "T(Dijkstra) = O((V + E) log V)   ·   |E_MST| = |V| − 1",
-    equationCaption: "Greedy edge relaxation over adjacency lists with binary min-heap",
+    equationCaption:
+      "Greedy edge relaxation over adjacency lists with binary min-heap",
     notes: [
       "Adjacency list stores O(V + E) space, ideal for sparse engineering networks.",
       "BFS uses a FIFO queue to discover shortest unweighted hop distances layer by layer.",
@@ -255,15 +260,18 @@ export const STUDY_UNIT_DEMOS: readonly StudyUnitDemo[] = [
     keyTerms: [
       {
         term: "BFS vs DFS",
-        detail: "Queue-backed breadth level scan vs stack/recursion depth exploration.",
+        detail:
+          "Queue-backed breadth level scan vs stack/recursion depth exploration.",
       },
       {
         term: "MST Property",
-        detail: "Cycle-free spanning subgraph minimizing total edge weight across all V vertices.",
+        detail:
+          "Cycle-free spanning subgraph minimizing total edge weight across all V vertices.",
       },
       {
         term: "Cut Property",
-        detail: "Lightest edge crossing any vertex partition belongs to a valid MST.",
+        detail:
+          "Lightest edge crossing any vertex partition belongs to a valid MST.",
       },
     ],
     weightage: "Core Module · 8 hrs",
@@ -277,7 +285,8 @@ export const STUDY_UNIT_DEMOS: readonly StudyUnitDemo[] = [
     title: "Sorting, Searching & Hashing",
     subtitle: "Asymptotic trade-offs and O(1) expected indexing",
     keyEquation: "T(n) = T(n/2) + O(1) ⇒ Θ(log₂ n)",
-    equationCaption: "Recurrence relation for Binary Search & balanced divide-and-conquer",
+    equationCaption:
+      "Recurrence relation for Binary Search & balanced divide-and-conquer",
     notes: [
       "Binary Search requires monotonic order and achieves Θ(log₂ n) worst-case comparisons.",
       "Merge Sort guarantees O(n log n) stably; Quick Sort averages O(n log n) in-place.",
@@ -291,11 +300,13 @@ export const STUDY_UNIT_DEMOS: readonly StudyUnitDemo[] = [
       },
       {
         term: "Stability",
-        detail: "Preserves relative order of equal keys (Merge & Insertion Sort).",
+        detail:
+          "Preserves relative order of equal keys (Merge & Insertion Sort).",
       },
       {
         term: "Heap Sort",
-        detail: "In-place O(n log n) sorting using max-heap extract-max iterations.",
+        detail:
+          "In-place O(n log n) sorting using max-heap extract-max iterations.",
       },
     ],
     weightage: "Exam Frequent · 8 hrs",

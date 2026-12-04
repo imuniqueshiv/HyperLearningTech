@@ -196,7 +196,11 @@ export function WorkspaceSidebar({
           <div className="px-2 font-mono text-[9.5px] uppercase tracking-[0.08em] text-[var(--hero-text-muted)]">
             Modules
           </div>
-          <div className="space-y-0.5" role="group" aria-label="Learning modules">
+          <div
+            className="space-y-0.5"
+            role="group"
+            aria-label="Learning modules"
+          >
             {MODULE_ITEMS.filter((item) => matches(item.label)).map((item) => {
               const Icon = item.icon;
               const highlighted =

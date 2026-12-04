@@ -27,7 +27,8 @@ export function AlgorithmScene({
   reducedMotion,
 }: Omit<AlgorithmSceneProps, "runNonce">) {
   const [datasetIndex, setDatasetIndex] = useState(0);
-  const dataset = BINARY_SEARCH_DATASETS[datasetIndex] ?? BINARY_SEARCH_DATASETS[0];
+  const dataset =
+    BINARY_SEARCH_DATASETS[datasetIndex] ?? BINARY_SEARCH_DATASETS[0];
 
   const trace = useMemo(
     () => buildBinarySearchTrace(dataset.array, dataset.target),
@@ -62,7 +63,9 @@ export function AlgorithmScene({
       BINARY_SEARCH_DATASETS[idx].target
     );
     setStepIdx(
-      reducedMotion ? Math.max(0, nextTrace.length - 1) : Math.min(1, nextTrace.length - 1)
+      reducedMotion
+        ? Math.max(0, nextTrace.length - 1)
+        : Math.min(1, nextTrace.length - 1)
     );
   };
 
@@ -330,10 +333,7 @@ export function AlgorithmScene({
               { name: "mid", val: step.mid !== null ? String(step.mid) : "—" },
               {
                 name: "arr[mid]",
-                val:
-                  step.mid !== null
-                    ? String(dataset.array[step.mid])
-                    : "—",
+                val: step.mid !== null ? String(dataset.array[step.mid]) : "—",
               },
             ].map((v) => (
               <div

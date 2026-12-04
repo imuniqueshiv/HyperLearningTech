@@ -167,17 +167,17 @@ input[type="number"] {
 /* Perspective Hero & Landing V9 Unified Design System Tokens */
 .perspective-hero-root,
 .landing-v9-root {
-  --landing-background: #FAFAFB;
-  --landing-surface: #FFFFFF;
-  --landing-surface-elevated: #F1F2F5;
-  --landing-surface-subtle: #F6F7F9;
-  --landing-border: #E0E2E7;
+  --landing-background: #fafafb;
+  --landing-surface: #ffffff;
+  --landing-surface-elevated: #f1f2f5;
+  --landing-surface-subtle: #f6f7f9;
+  --landing-border: #e0e2e7;
   --landing-border-subtle: rgba(23, 24, 28, 0.07);
-  --landing-text-primary: #17181C;
+  --landing-text-primary: #17181c;
   --landing-text-secondary: #525864;
-  --landing-text-muted: #68717E;
-  --landing-accent: #263B63;
-  --landing-accent-subtle: #E5EBF5;
+  --landing-text-muted: #68717e;
+  --landing-accent: #263b63;
+  --landing-accent-subtle: #e5ebf5;
 
   --hero-bg: var(--landing-background);
   --hero-surface: var(--landing-surface);
@@ -191,27 +191,27 @@ input[type="number"] {
   --hero-accent: var(--landing-accent);
   --hero-accent-subtle: var(--landing-accent-subtle);
   --hero-accent-ring: rgba(38, 59, 99, 0.24);
-  --hero-code-bg: #F5F6F9;
+  --hero-code-bg: #f5f6f9;
   --hero-highlight-row: rgba(38, 59, 99, 0.08);
 }
 
 .dark .perspective-hero-root,
 .dark .landing-v9-root {
-  --landing-background: #08090A;
+  --landing-background: #08090a;
   --landing-surface: #101114;
-  --landing-surface-elevated: #15171B;
-  --landing-surface-subtle: #0C0D10;
-  --landing-border: #27292F;
+  --landing-surface-elevated: #15171b;
+  --landing-surface-subtle: #0c0d10;
+  --landing-border: #27292f;
   --landing-border-subtle: rgba(255, 255, 255, 0.07);
-  --landing-text-primary: #F1F1F3;
-  --landing-text-secondary: #A1A1AA;
+  --landing-text-primary: #f1f1f3;
+  --landing-text-secondary: #a1a1aa;
   --landing-text-muted: #858892;
-  --landing-accent: #101D3A;
+  --landing-accent: #101d3a;
   --landing-accent-subtle: #152541;
 
   --hero-bg: var(--landing-background);
   --hero-surface: var(--landing-surface);
-  --hero-surface-elevated: #18191D;
+  --hero-surface-elevated: #18191d;
   --hero-surface-subtle: var(--landing-surface-subtle);
   --hero-border: var(--landing-border);
   --hero-border-subtle: var(--landing-border-subtle);
@@ -221,7 +221,7 @@ input[type="number"] {
   --hero-accent: var(--landing-accent);
   --hero-accent-subtle: var(--landing-accent-subtle);
   --hero-accent-ring: rgba(75, 116, 196, 0.38);
-  --hero-code-bg: #0B0C0F;
+  --hero-code-bg: #0b0c0f;
   --hero-highlight-row: rgba(21, 37, 65, 0.65);
 }
 
@@ -283,7 +283,8 @@ input[type="number"] {
     animation: hero-rise 440ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
   }
   .hero-workspace-reveal {
-    animation: hero-workspace-enter 820ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+    animation: hero-workspace-enter 820ms cubic-bezier(0.16, 1, 0.3, 1) 180ms
+      both;
   }
   .hero-scene-progress {
     animation-name: hero-scene-progress-kf;

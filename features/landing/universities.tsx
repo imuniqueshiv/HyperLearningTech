@@ -118,7 +118,10 @@ export default function Universities() {
             className="mb-7 max-w-2xl sm:mb-12"
           >
             <p className="inline-flex items-center gap-2 text-[12px] font-medium tracking-[-0.01em] text-[var(--landing-text-secondary)] sm:text-[12.5px]">
-              <GraduationCap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <GraduationCap
+                className="h-3.5 w-3.5 shrink-0"
+                aria-hidden="true"
+              />
               <span>University Support</span>
             </p>
 
@@ -328,8 +331,13 @@ export default function Universities() {
                       </div>
 
                       <div className="mt-3.5 flex items-center gap-2 border-t border-[var(--landing-border)] pt-3 text-[12px] font-medium text-[var(--landing-text-muted)] sm:mt-6 sm:pt-4 sm:text-[12.5px]">
-                        <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>Planned expansion · Syllabus &amp; PYQ mapping</span>
+                        <Clock
+                          className="h-3.5 w-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          Planned expansion · Syllabus &amp; PYQ mapping
+                        </span>
                       </div>
                     </motion.div>
                   ))}
@@ -339,7 +347,10 @@ export default function Universities() {
           ) : (
             <div className="rounded-[12px] border border-[var(--landing-border)] bg-[var(--landing-surface)] py-10 text-center sm:py-12">
               <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[var(--landing-border)] bg-[var(--landing-surface-subtle)] sm:h-11 sm:w-11">
-                <Search className="h-5 w-5 text-[var(--landing-text-muted)]" aria-hidden="true" />
+                <Search
+                  className="h-5 w-5 text-[var(--landing-text-muted)]"
+                  aria-hidden="true"
+                />
               </div>
               <h3 className="text-[16px] font-semibold text-[var(--landing-text-primary)]">
                 No universities found

@@ -19,7 +19,13 @@ export interface BinarySearchStep {
   operation: string;
   eliminatedIndices: number[];
   foundIndex: number | null;
-  status: "init" | "compare" | "narrow-left" | "narrow-right" | "found" | "not-found";
+  status:
+    | "init"
+    | "compare"
+    | "narrow-left"
+    | "narrow-right"
+    | "found"
+    | "not-found";
 }
 
 export interface BinarySearchDataset {

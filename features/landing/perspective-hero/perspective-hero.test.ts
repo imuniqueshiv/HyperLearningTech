@@ -8,10 +8,7 @@ import {
   VERIFIED_PYQS,
   buildBinarySearchTrace,
 } from "./demo-data";
-import {
-  INSPECT_ANGLES,
-  PERSPECTIVE_PRESETS,
-} from "./perspective-presets";
+import { INSPECT_ANGLES, PERSPECTIVE_PRESETS } from "./perspective-presets";
 import {
   createInitialTimelineState,
   reduceDemoTimeline,
@@ -141,18 +138,13 @@ test("scheduleSceneAdvance registers and cleans up timers properly", () => {
   assert.equal(clearedId, 42);
 
   let calledSetTimeout = false;
-  const noopCleanup = scheduleSceneAdvance(
-    false,
-    12_000,
-    () => {},
-    {
-      setTimeout: () => {
-        calledSetTimeout = true;
-        return 99;
-      },
-      clearTimeout: () => {},
-    }
-  );
+  const noopCleanup = scheduleSceneAdvance(false, 12_000, () => {}, {
+    setTimeout: () => {
+      calledSetTimeout = true;
+      return 99;
+    },
+    clearTimeout: () => {},
+  });
   noopCleanup();
   assert.equal(calledSetTimeout, false);
 });
@@ -175,7 +167,10 @@ test("perspective presets follow V8.3 readable desktop and restrained mobile bou
   assert.ok(PERSPECTIVE_PRESETS.laptop.scale <= 0.92);
   assert.ok(PERSPECTIVE_PRESETS.mobile.rotateX <= 6);
   assert.ok(Math.abs(PERSPECTIVE_PRESETS.mobile.rotateY) <= 3);
-  assert.ok(PERSPECTIVE_PRESETS.mobile.rotateZ >= -4 && PERSPECTIVE_PRESETS.mobile.rotateZ <= 0);
+  assert.ok(
+    PERSPECTIVE_PRESETS.mobile.rotateZ >= -4 &&
+      PERSPECTIVE_PRESETS.mobile.rotateZ <= 0
+  );
 
   assert.equal(INSPECT_ANGLES.translateXPx, 0);
   assert.equal(INSPECT_ANGLES.rotateX, 0);

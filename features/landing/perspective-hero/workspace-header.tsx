@@ -32,9 +32,9 @@ export function WorkspaceHeader({
   onToggleInspect,
 }: WorkspaceHeaderProps) {
   const tabListRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<Partial<Record<HeroSceneId, HTMLButtonElement | null>>>(
-    {}
-  );
+  const tabRefs = useRef<
+    Partial<Record<HeroSceneId, HTMLButtonElement | null>>
+  >({});
 
   // Keep active tab visible within the scrollable tab bar without scrolling the page.
   useEffect(() => {
@@ -79,13 +79,18 @@ export function WorkspaceHeader({
             <span className="truncate font-medium text-[var(--hero-text-secondary)]">
               RGPV
             </span>
-            <ChevronRight className="h-3 w-3 shrink-0 opacity-60" aria-hidden="true" />
+            <ChevronRight
+              className="h-3 w-3 shrink-0 opacity-60"
+              aria-hidden="true"
+            />
             <span className="hidden truncate sm:inline">B.Tech</span>
             <ChevronRight
               className="hidden h-3 w-3 shrink-0 opacity-60 sm:inline"
               aria-hidden="true"
             />
-            <span className="hidden truncate min-[420px]:inline">AI &amp; ML</span>
+            <span className="hidden truncate min-[420px]:inline">
+              AI &amp; ML
+            </span>
             <ChevronRight
               className="hidden h-3 w-3 shrink-0 opacity-60 min-[420px]:inline"
               aria-hidden="true"
@@ -120,8 +125,12 @@ export function WorkspaceHeader({
           <button
             type="button"
             onClick={onTogglePlay}
-            aria-label={isAutoPlaying ? "Pause demonstration" : "Resume demonstration"}
-            title={isAutoPlaying ? "Pause demonstration" : "Resume demonstration"}
+            aria-label={
+              isAutoPlaying ? "Pause demonstration" : "Resume demonstration"
+            }
+            title={
+              isAutoPlaying ? "Pause demonstration" : "Resume demonstration"
+            }
             className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--hero-border)] bg-[var(--hero-surface-subtle)] text-[11px] font-medium text-[var(--hero-text-secondary)] transition-colors hover:border-[var(--hero-accent-ring)] hover:text-[var(--hero-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hero-accent-ring)] sm:w-auto sm:gap-1.5 sm:px-2"
           >
             {isAutoPlaying ? (

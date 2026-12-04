@@ -23,7 +23,9 @@ interface PerspectiveHeroWorkspaceProps {
   children?: React.ReactNode;
 }
 
-export function PerspectiveHeroShell({ children }: PerspectiveHeroWorkspaceProps) {
+export function PerspectiveHeroShell({
+  children,
+}: PerspectiveHeroWorkspaceProps) {
   const heroRef = useRef<HTMLElement>(null);
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
