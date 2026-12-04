@@ -18,7 +18,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function HomePage() {
   return (
-    <>
+    <div className="landing-v9-root bg-[var(--landing-background)] text-[var(--landing-text-primary)]">
       <JsonLd data={getHomeStructuredData()} />
       <Hero />
       <Suspense fallback={<div className="h-96" />}>
@@ -26,6 +26,6 @@ export default function HomePage() {
       </Suspense>
       <Testimonials />
       <FAQ />
-    </>
+    </div>
   );
 }

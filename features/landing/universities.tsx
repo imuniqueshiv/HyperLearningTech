@@ -3,8 +3,14 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { GraduationCap, ArrowRight, Sparkles, Search } from "lucide-react";
+import { MotionConfig, motion } from "framer-motion";
+import {
+  GraduationCap,
+  ArrowRight,
+  Search,
+  Clock,
+  ChevronDown,
+} from "lucide-react";
 
 export const universities = [
   {
@@ -39,8 +45,32 @@ export const universities = [
   },
 ];
 
+const rgpvModules = [
+  {
+    index: "01",
+    title: "Syllabus-mapped PYQs",
+    detail: "Past papers indexed directly to units and topics",
+  },
+  {
+    index: "02",
+    title: "AI-powered answers & notes",
+    detail: "Structured explanations built for semester exams",
+  },
+  {
+    index: "03",
+    title: "Topic-wise explanations",
+    detail: "Focused breakdowns without scattered PDFs",
+  },
+  {
+    index: "04",
+    title: "Instant AI guidance",
+    detail: "Immediate clarity on concepts and derivations",
+  },
+];
+
 export default function Universities() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [showMobileModules, setShowMobileModules] = useState(false);
 
   useEffect(() => {
     const handleSearch = (e: CustomEvent<string>) => {
@@ -65,216 +95,262 @@ export default function Universities() {
     );
   });
 
+  const availableUniversities = filteredUniversities.filter(
+    (uni) => uni.status === "Available"
+  );
+  const upcomingUniversities = filteredUniversities.filter(
+    (uni) => uni.status !== "Available"
+  );
+
   return (
-    <section className="relative z-0 flex flex-col justify-center overflow-hidden border-none bg-background pt-12 pb-16 md:pt-16 md:pb-20">
-      {/* Background Layers - Restored Wavy Effect */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        {/* Light Mode Wavy Refraction Background - Centered with edge fade */}
+    <MotionConfig reducedMotion="user">
+      <section className="relative border-t border-[var(--landing-border)] bg-[var(--landing-background)] py-11 sm:py-20 lg:py-24 font-[family-name:var(--font-geist-sans),ui-sans-serif,system-ui,sans-serif]">
         <div
-          className="absolute inset-0 dark:hidden"
-          style={{
-            backgroundImage: `
-              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 800' preserveAspectRatio='none'%3E%3Cpath fill='%234a6cf7' fill-opacity='0.05' d='M0,400 C320,500 420,300 720,400 C1020,500 1120,300 1440,400 L1440,0 L0,0 Z'/%3E%3Cpath fill='%236e8efb' fill-opacity='0.09' d='M0,500 C320,400 420,600 720,500 C1020,400 1120,600 1440,500 L1440,0 L0,0 Z'/%3E%3Cpath fill='%234a6cf7' fill-opacity='0.03' d='M0,600 C320,700 420,500 720,600 C1020,700 1120,500 1440,600 L1440,0 L0,0 Z'/%3E%3C/svg%3E"),
-              linear-gradient(to top, #f0f4ff, #ffffff)
-            `,
-            backgroundSize: "cover, auto",
-            backgroundPosition: "center, top",
-            backgroundRepeat: "no-repeat, no-repeat",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 15%, rgba(0,0,0,0.8) 35%, black 45%, black 55%, rgba(0,0,0,0.8) 65%, rgba(0,0,0,0.3) 85%, transparent 100%)",
-            maskImage:
-              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 15%, rgba(0,0,0,0.8) 35%, black 45%, black 55%, rgba(0,0,0,0.8) 65%, rgba(0,0,0,0.3) 85%, transparent 100%)",
-          }}
-        />
-
-        {/* Dark Mode Ambient Glows */}
-        <div className="hidden dark:block absolute left-[-10%] top-20 h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-[120px]" />
-        <div className="hidden dark:block absolute right-[-10%] bottom-0 h-[500px] w-[500px] rounded-full bg-indigo-500/10 blur-[120px]" />
-      </div>
-
-      <div
-        id="Universities"
-        className="relative mx-auto w-full max-w-7xl px-6 lg:px-8 scroll-mt-[12vh]"
-      >
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="mx-auto mb-16 md:mb-20 max-w-3xl text-center"
+          id="Universities"
+          className="mx-auto w-full max-w-[1280px] px-4 sm:px-8 lg:px-10 scroll-mt-[84px]"
         >
-          <div className="mb-6 flex items-center justify-center">
-            <div className="group relative inline-flex items-center gap-2.5 rounded-full border border-blue-200/40 bg-blue-50/80 px-4 py-1.5 text-sm font-semibold text-blue-700 shadow-sm backdrop-blur-md dark:border-blue-500/15 dark:bg-blue-500/10 dark:text-blue-400 transition-all">
-              <GraduationCap className="relative z-10 h-4 w-4 text-blue-700 dark:text-blue-400" />
-              <span className="relative z-10 tracking-wide">
-                University Support
+          {/* Editorial Header */}
+          <motion.div
+            initial={{ opacity: 0.99, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.3 }}
+            className="mb-7 max-w-2xl sm:mb-12"
+          >
+            <p className="inline-flex items-center gap-2 text-[12px] font-medium tracking-[-0.01em] text-[var(--landing-text-secondary)] sm:text-[12.5px]">
+              <GraduationCap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>University Support</span>
+            </p>
+
+            <h2 className="mt-2 text-[clamp(1.625rem,1.35rem+1.2vw,2.5rem)] font-[550] leading-[1.1] tracking-[-0.032em] sm:mt-2.5">
+              <span className="block text-[var(--landing-text-muted)]">
+                One platform.
               </span>
-            </div>
-          </div>
+              <span className="block text-[var(--landing-text-primary)]">
+                Every university.
+              </span>
+            </h2>
 
-          <h2 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            One Platform,
-            <span className="block bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent pb-4 -mb-3">
-              Every University
-            </span>
-          </h2>
+            <p className="mt-2.5 text-[14px] leading-[1.6] text-[var(--landing-text-secondary)] sm:mt-3 sm:text-[16px]">
+              Starting with RGPV. Building for universities across India.
+            </p>
+          </motion.div>
 
-          <p className="mx-auto mt-6 max-w-2xl text-[15px] md:text-lg leading-relaxed text-muted-foreground/80 font-medium">
-            Hyper Learning is designed to evolve into a multi-university
-            learning platform. Start with RGPV and expand to universities across
-            India.
-          </p>
-        </motion.div>
+          {filteredUniversities.length > 0 ? (
+            <div className="space-y-4 sm:space-y-5">
+              {/* Featured Available University (RGPV) */}
+              {availableUniversities.map((university) => (
+                <motion.div
+                  key={university.id}
+                  initial={{ opacity: 0.99, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  className="rounded-[12px] border border-[#D4D8E0] bg-[var(--landing-surface)] transition-colors duration-200 hover:border-[#BFC6D2] dark:border-[#2C313B] dark:hover:border-[#3A404D]"
+                >
+                  <div className="grid grid-cols-1 gap-4 p-4 sm:gap-7 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+                    {/* Left Primary Column */}
+                    <div className="lg:col-span-7">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[var(--landing-border)] bg-[var(--landing-surface-subtle)] p-1 sm:h-11 sm:w-11 sm:p-1.5">
+                            <Image
+                              src="/RGPVLOGO.png"
+                              alt="Rajiv Gandhi Proudyogiki Vishwavidyalaya"
+                              width={40}
+                              height={40}
+                              className="h-7 w-7 object-contain sm:h-8 sm:w-8"
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <h3 className="text-[18px] font-semibold leading-tight tracking-[-0.025em] text-[var(--landing-text-primary)] sm:text-[22px]">
+                              {university.name}
+                            </h3>
+                            <p className="mt-0.5 text-[12px] font-medium leading-snug text-[var(--landing-text-muted)] sm:text-[13px]">
+                              {university.fullName}
+                            </p>
+                          </div>
+                        </div>
 
-        {/* Cards */}
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {filteredUniversities.length > 0 ? (
-              filteredUniversities.map((university) => {
-                const cardClassName = `group relative flex h-full flex-col overflow-hidden rounded-[20px] md:rounded-3xl border border-border/50 dark:border-white/10 bg-card dark:bg-gradient-to-b dark:from-white/5 dark:to-transparent p-4 md:p-5 shadow-lg dark:shadow-2xl backdrop-blur-xl transition-all duration-500 hover:-translate-y-[5.5px] hover:border-blue-400/30 hover:shadow-[0_0_15px_rgba(59,130,246,0.15)] dark:hover:border-blue-400/30 dark:hover:shadow-[0_0_15px_rgba(59,130,246,0.2)] ${
-                  university.status === "Available" ? "cursor-pointer" : ""
-                }`;
-
-                const cardBody = (
-                  <>
-                    <div className="absolute inset-0 rounded-3xl border border-border/50 dark:border-white/5 transition-colors pointer-events-none group-hover:border-blue-500/15" />
-                    {/* Hover Glow */}
-                    <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                      <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-blue-500/15 blur-3xl dark:bg-blue-500/15" />
-                    </div>
-
-                    {/* Badge */}
-                    <div className="relative z-10 mb-4 flex items-center justify-between">
-                      {university.id === "rgpv" ? (
-                        <div className="relative flex h-12 w-12 md:h-14 md:w-14 items-center justify-center">
-                          <Image
-                            src="/RGPVLOGO.png"
-                            alt="Rajiv Gandhi Proudyogiki Vishwavidyalaya"
-                            width={56}
-                            height={56}
-                            className="h-12 w-12 object-contain md:h-14 md:w-14"
+                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/[0.08] px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 sm:px-2.5 sm:py-1 sm:text-[11.5px]">
+                          <span
+                            className="h-1.5 w-1.5 rounded-full bg-emerald-500"
+                            aria-hidden="true"
                           />
-                        </div>
-                      ) : (
-                        <div className="relative flex h-12 w-12 md:h-14 md:w-14 items-center justify-center rounded-[14px] md:rounded-2xl border border-blue-500/20 bg-gradient-to-br from-blue-500/10 via-indigo-500/10 to-purple-500/10 text-blue-600 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] dark:border-blue-400/20 dark:from-blue-400/10 dark:via-indigo-400/10 dark:to-purple-400/10 dark:text-blue-400 dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-                          <GraduationCap className="relative z-10 h-6 w-6 md:h-7 md:w-7 drop-shadow-sm" />
-                        </div>
-                      )}
+                          Available
+                        </span>
+                      </div>
 
-                      <span
-                        className={`inline-flex items-center rounded-lg border px-3 py-1 text-xs font-bold uppercase tracking-wider ${
-                          university.status === "Available"
-                            ? "border-emerald-500/20 bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400"
-                            : "border-orange-500/20 bg-orange-50 text-orange-600 dark:bg-orange-500/10 dark:text-orange-400"
-                        }`}
-                      >
-                        {university.status}
-                      </span>
-                    </div>
-
-                    {/* Content */}
-                    <div className="relative z-10 flex flex-1 flex-col">
-                      <h3 className="text-xl md:text-2xl font-black tracking-tight text-foreground">
-                        {university.name}
-                      </h3>
-
-                      <p className="mt-1 text-xs font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400">
-                        {university.fullName}
+                      <p className="mt-3.5 max-w-[60ch] text-[13.5px] leading-[1.6] text-[var(--landing-text-secondary)] sm:mt-5 sm:text-[15px] sm:leading-[1.65]">
+                        Master your RGPV engineering subjects with{" "}
+                        <span className="font-medium text-[var(--landing-text-primary)]">
+                          syllabus-mapped PYQs
+                        </span>
+                        ,{" "}
+                        <span className="font-medium text-[var(--landing-text-primary)]">
+                          AI-powered answers and notes
+                        </span>
+                        ,{" "}
+                        <span className="font-medium text-[var(--landing-text-primary)]">
+                          topic-wise explanations
+                        </span>{" "}
+                        and{" "}
+                        <span className="font-medium text-[var(--landing-text-primary)]">
+                          instant AI guidance
+                        </span>
+                        . Less time searching. More time mastering.
                       </p>
 
-                      <p className="mt-2.5 md:mt-3 text-[14px] md:text-[15px] leading-relaxed text-muted-foreground">
-                        {university.description}
-                      </p>
-
-                      <div className="mt-4 mb-6 flex flex-wrap gap-2">
+                      <div className="mt-3.5 flex flex-wrap items-center gap-1.5 sm:mt-5 sm:gap-2">
                         {university.branches.map((branch) => (
                           <span
                             key={branch}
-                            className={`rounded-lg px-2.5 py-1 text-xs font-bold ring-1 ring-inset ${
-                              university.status === "Available"
-                                ? "bg-blue-50 text-blue-700 ring-blue-700/10 dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-500/20"
-                                : "bg-muted text-muted-foreground ring-border/50 dark:bg-white/[0.02] dark:text-white/50 dark:ring-white/10"
-                            }`}
+                            className="rounded-md border border-[var(--landing-border)] bg-[var(--landing-surface-subtle)] px-2 py-0.5 font-[family-name:var(--font-geist-mono),monospace] text-[10.5px] font-medium text-[var(--landing-text-secondary)] sm:px-2.5 sm:py-1 sm:text-[11.5px]"
                           >
                             {branch}
                           </span>
                         ))}
                       </div>
 
-                      <div className="mt-auto pt-6">
-                        {university.status === "Available" ? (
-                          <div className="group/btn relative flex w-full items-center justify-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 px-4 py-3 md:py-3.5 text-[13px] md:text-sm font-bold text-white shadow-[0_0_15px_rgba(37,99,235,0.15)] transition-all duration-500 hover:-translate-y-1 hover:border-blue-400/50 hover:from-blue-500 hover:via-indigo-500 hover:to-blue-600 hover:shadow-[0_0_20px_rgba(37,99,235,0.25)] active:translate-y-0 active:shadow-[0_0_15px_rgba(37,99,235,0.2)] overflow-hidden">
-                            <div className="absolute inset-0 rounded-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] pointer-events-none" />
-                            <span className="relative z-10 flex items-center gap-2">
-                              RGPV Engineering Hub
-                              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1.5" />
-                            </span>
-                          </div>
-                        ) : (
-                          <div className="flex w-full items-center justify-start gap-2 py-3.5 text-sm font-medium text-muted-foreground/70">
-                            <Sparkles className="h-4 w-4 opacity-70" />
-                            Planned Expansion
-                          </div>
-                        )}
+                      <div className="mt-4 sm:mt-6">
+                        <Link
+                          href={university.href}
+                          aria-label="RGPV Engineering Hub"
+                          className="group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#17181C] px-4 py-2 text-[13.5px] font-medium text-[#FAFAFB] transition-colors duration-200 hover:bg-[#263B63] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:bg-[#F1F1F3] dark:text-[#08090A] dark:hover:bg-white dark:focus-visible:ring-white/40 sm:min-h-[40px] sm:w-auto"
+                        >
+                          <span>RGPV Engineering Hub</span>
+                          <ArrowRight
+                            className="h-3.5 w-3.5 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </Link>
                       </div>
                     </div>
-                  </>
-                );
 
-                return university.status === "Available" ? (
-                  <motion.div
-                    layout
-                    key={university.id}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <Link
-                      href={university.href}
-                      aria-label="RGPV Engineering Hub"
-                      className={cardClassName}
+                    {/* Right Structured Workflow Index (collapsible on mobile, always open on sm+) */}
+                    <div className="lg:col-span-5">
+                      <button
+                        type="button"
+                        onClick={() => setShowMobileModules((prev) => !prev)}
+                        aria-expanded={showMobileModules}
+                        aria-controls="rgpv-modules-list"
+                        className="flex min-h-[40px] w-full items-center justify-between rounded-[10px] border border-[var(--landing-border)] bg-[var(--landing-surface-subtle)] px-3.5 py-2 text-left text-[12.5px] font-medium text-[var(--landing-text-primary)] sm:hidden"
+                      >
+                        <span>Included RGPV learning tools</span>
+                        <ChevronDown
+                          className={`h-4 w-4 text-[var(--landing-text-muted)] transition-transform duration-200 ${
+                            showMobileModules ? "rotate-180" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+
+                      <div
+                        id="rgpv-modules-list"
+                        className={`${
+                          showMobileModules ? "mt-2 block" : "hidden"
+                        } overflow-hidden rounded-[10px] border border-[var(--landing-border)] bg-[var(--landing-surface-subtle)] divide-y divide-[var(--landing-border)] sm:mt-0 sm:block`}
+                      >
+                        {rgpvModules.map((mod) => (
+                          <div
+                            key={mod.index}
+                            className="flex items-start gap-3 px-3.5 py-2.5 sm:px-4 sm:py-3"
+                          >
+                            <span className="mt-0.5 font-[family-name:var(--font-geist-mono),monospace] text-[11px] font-medium text-[var(--landing-text-muted)]">
+                              {mod.index}
+                            </span>
+                            <div className="min-w-0">
+                              <p className="text-[12.5px] font-medium text-[var(--landing-text-primary)] sm:text-[13px]">
+                                {mod.title}
+                              </p>
+                              <p className="mt-0.5 text-[11.5px] text-[var(--landing-text-muted)] sm:text-[12px]">
+                                {mod.detail}
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+
+              {/* Upcoming Universities Grid */}
+              {upcomingUniversities.length > 0 && (
+                <div className="grid grid-cols-1 gap-3.5 sm:gap-5 md:grid-cols-2">
+                  {upcomingUniversities.map((university) => (
+                    <motion.div
+                      key={university.id}
+                      initial={{ opacity: 0.99, y: 12 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      className="flex flex-col justify-between rounded-[12px] border border-[var(--landing-border)] bg-[var(--landing-surface)] p-4 transition-colors duration-200 hover:border-[#CFD5DF] dark:hover:border-[#343943] sm:p-6 md:h-full"
                     >
-                      {cardBody}
-                    </Link>
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    layout
-                    key={university.id}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ duration: 0.3 }}
-                    className={cardClassName}
-                  >
-                    {cardBody}
-                  </motion.div>
-                );
-              })
-            ) : (
-              <motion.div
-                layout
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="col-span-full py-12 text-center"
-              >
-                <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-muted/50 mb-4">
-                  <Search className="h-8 w-8 text-muted-foreground" />
+                      <div>
+                        <div className="flex items-start justify-between gap-2.5">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[var(--landing-border)] bg-[var(--landing-surface-subtle)] text-[var(--landing-text-secondary)] sm:h-10 sm:w-10">
+                              <GraduationCap
+                                className="h-4 w-4 sm:h-5 sm:w-5"
+                                aria-hidden="true"
+                              />
+                            </div>
+                            <div className="min-w-0">
+                              <h3 className="text-[18px] font-semibold leading-tight tracking-[-0.02em] text-[var(--landing-text-primary)]">
+                                {university.name}
+                              </h3>
+                              <p className="mt-0.5 text-[12px] font-medium leading-snug text-[var(--landing-text-muted)] sm:text-[12.5px]">
+                                {university.fullName}
+                              </p>
+                            </div>
+                          </div>
+
+                          <span className="inline-flex shrink-0 items-center rounded-full border border-[var(--landing-border)] bg-[var(--landing-surface-subtle)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--landing-text-muted)] sm:px-2.5 sm:text-[11.5px]">
+                            {university.status}
+                          </span>
+                        </div>
+
+                        <p className="mt-3 text-[13px] leading-[1.55] text-[var(--landing-text-secondary)] sm:mt-4 sm:text-[14px] sm:leading-[1.6]">
+                          {university.description}
+                        </p>
+
+                        <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4">
+                          {university.branches.map((branch) => (
+                            <span
+                              key={branch}
+                              className="rounded-md border border-[var(--landing-border)] bg-[var(--landing-surface-subtle)] px-2 py-0.5 font-[family-name:var(--font-geist-mono),monospace] text-[10.5px] font-medium text-[var(--landing-text-muted)] sm:text-[11px]"
+                            >
+                              {branch}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-3.5 flex items-center gap-2 border-t border-[var(--landing-border)] pt-3 text-[12px] font-medium text-[var(--landing-text-muted)] sm:mt-6 sm:pt-4 sm:text-[12.5px]">
+                        <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>Planned expansion · Syllabus &amp; PYQ mapping</span>
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
-                <h3 className="text-xl font-semibold text-foreground">
-                  No universities found
-                </h3>
-                <p className="mt-2 text-muted-foreground">
-                  Try adjusting your search query in the navbar.
-                </p>
-              </motion.div>
-            )}
-          </AnimatePresence>
+              )}
+            </div>
+          ) : (
+            <div className="rounded-[12px] border border-[var(--landing-border)] bg-[var(--landing-surface)] py-10 text-center sm:py-12">
+              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[var(--landing-border)] bg-[var(--landing-surface-subtle)] sm:h-11 sm:w-11">
+                <Search className="h-5 w-5 text-[var(--landing-text-muted)]" aria-hidden="true" />
+              </div>
+              <h3 className="text-[16px] font-semibold text-[var(--landing-text-primary)]">
+                No universities found
+              </h3>
+              <p className="mt-1 text-[13.5px] text-[var(--landing-text-secondary)]">
+                Try adjusting your search query in the navbar.
+              </p>
+            </div>
+          )}
         </div>
-      </div>
-    </section>
+      </section>
+    </MotionConfig>
   );
 }

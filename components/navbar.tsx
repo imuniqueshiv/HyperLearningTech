@@ -56,6 +56,7 @@ export default function Navbar() {
   const isWorkspaceFocusRoute = /^\/rgpv\/[^/]+\/[^/]+\/[^/]+\/ai$/.test(
     pathname
   );
+  const isHomepage = pathname === "/";
   const [activeSection, setActiveSection] = useState<string>("/#Home");
   const isClickScrolling = useRef(false);
 
@@ -145,6 +146,17 @@ export default function Navbar() {
       const targetId = href.replace("/#", "");
       const element = document.getElementById(targetId);
 
+      if (targetId === "Home" && pathname === "/") {
+        isClickScrolling.current = true;
+        setActiveSection("/#Home");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setIsOpen(false);
+        setTimeout(() => {
+          isClickScrolling.current = false;
+        }, 800);
+        return;
+      }
+
       if (element) {
         isClickScrolling.current = true;
         setActiveSection(href);
@@ -184,7 +196,14 @@ export default function Navbar() {
               alt="Hyper Learning Tech"
               width={24}
               height={24}
-              className="h-6 w-6 object-contain"
+              className="h-6 w-6 object-contain dark:hidden"
+            />
+            <Image
+              src="/hl-logo-dark.png"
+              alt="Hyper Learning Tech"
+              width={24}
+              height={24}
+              className="hidden h-6 w-6 object-contain dark:block"
             />
             <span className="text-sm font-semibold text-foreground">
               Hyper Learning Tech
@@ -221,57 +240,95 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-500 border-b border-black/10 dark:border-white/10 ${
-        scrolled
-          ? "bg-[#0D33A6]/85 dark:bg-[#0D33A6]/75 shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-xl supports-[backdrop-filter]:bg-[#0D33A6]/70 dark:supports-[backdrop-filter]:bg-[#0D33A6]/50"
-          : "bg-[linear-gradient(90deg,#0E1736_0%,#081E6E_25%,#0D33A6_50%,#1153C4_75%,#006BDE_100%)]"
+      className={`sticky top-0 z-50 border-b transition-colors duration-200 ${
+        isHomepage
+          ? scrolled
+            ? "border-[#D7DAE2] bg-[#FFFFFF] dark:border-[#27292F] dark:bg-[#0C0D0F]"
+            : "border-[#E0E2E7] bg-[#FAFAFB] dark:border-[#1E2025] dark:bg-[#0C0D0F]"
+          : `border-black/10 dark:border-white/10 transition-all duration-500 ${
+              scrolled
+                ? "bg-[#0D33A6]/85 dark:bg-[#0D33A6]/75 shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-xl supports-[backdrop-filter]:bg-[#0D33A6]/70 dark:supports-[backdrop-filter]:bg-[#0D33A6]/50"
+                : "bg-[linear-gradient(90deg,#0E1736_0%,#081E6E_25%,#0D33A6_50%,#1153C4_75%,#006BDE_100%)]"
+            }`
       }`}
     >
-      {/* glow background container */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-20 left-[55%] w-72 h-72 rounded-full bg-blue-500/30 blur-[60px]" />
-      </div>
+      {/* glow background container (non-homepage routes) */}
+      {!isHomepage && (
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -top-20 left-[55%] h-72 w-72 rounded-full bg-blue-500/30 blur-[60px]" />
+        </div>
+      )}
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="relative flex h-16 items-center justify-between gap-6 md:h-[72px]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative flex h-16 items-center justify-between gap-3 sm:gap-4 lg:gap-6 md:h-[72px]">
           {/* Left Side: Logo & Search */}
-          <div className="flex flex-1 items-center gap-6 lg:gap-10">
+          <div className="flex flex-1 items-center gap-3.5 lg:gap-10">
             {/* Logo */}
             <Link
               href="/"
-              className="group flex items-center gap-3.5 rounded-lg transition-opacity duration-300 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 dark:focus-visible:ring-offset-[#0B1528]"
+              className="group flex shrink-0 items-center gap-3 rounded-lg transition-opacity duration-300 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-white/50 dark:focus-visible:ring-offset-[#0B1528] lg:gap-3.5"
             >
-              <div className="relative flex h-10 w-10 flex-shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-[1.02] md:h-11 md:w-11">
+              <div className="relative flex h-9 w-9 flex-shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-[1.02] md:h-10 md:w-10 lg:h-11 lg:w-11">
                 <Image
                   src="/hl-logo.png"
                   alt="Hyper Learning Tech Official Logo"
                   width={44}
                   height={44}
-                  className="object-contain drop-shadow-sm transition-all dark:drop-shadow-none"
+                  className="object-contain drop-shadow-sm transition-all dark:hidden"
+                  priority
+                />
+                <Image
+                  src="/hl-logo-dark.png"
+                  alt="Hyper Learning Tech Official Logo"
+                  width={44}
+                  height={44}
+                  className="hidden object-contain transition-all dark:block"
                   priority
                 />
               </div>
 
               <div className="flex flex-col justify-center">
-                <span className="block text-lg font-extrabold tracking-tighter text-[#F4F5F7] md:text-[20px]">
+                <span
+                  className={`block whitespace-nowrap text-base font-extrabold tracking-tighter lg:text-[20px] ${
+                    isHomepage
+                      ? "text-[#17181C] dark:text-[#F1F1F3]"
+                      : "text-[#F4F5F7]"
+                  }`}
+                >
                   Hyper Learning
                 </span>
-                <p className="mt-0.5 text-[11px] font-medium text-[#94A3B8] md:text-xs">
+                <p
+                  className={`mt-0.5 hidden whitespace-nowrap text-[11px] font-medium lg:block lg:text-xs ${
+                    isHomepage
+                      ? "text-[#68717E] dark:text-[#858892]"
+                      : "text-[#94A3B8]"
+                  }`}
+                >
                   AI-Powered Learning Platform
                 </p>
               </div>
             </Link>
 
             {/* Search Bar */}
-            <div className="hidden max-w-md flex-1 items-center relative md:flex">
-              <Search className="absolute left-3.5 h-[18px] w-[18px] text-white/50" />
+            <div className="relative hidden max-w-[200px] flex-1 items-center md:flex lg:max-w-sm xl:max-w-md">
+              <Search
+                className={`absolute left-3.5 h-[18px] w-[18px] ${
+                  isHomepage
+                    ? "text-[#68717E] dark:text-[#858892]"
+                    : "text-white/50"
+                }`}
+              />
               <input
                 type="text"
                 placeholder="Search universities..."
                 value={searchQuery}
                 onChange={handleSearchChange}
                 onKeyDown={handleSearchKeyDown}
-                className="w-full rounded-full border border-white/10 bg-black/20 py-2 pl-10 pr-4 text-[14px] text-white placeholder-white/50 outline-none transition-all focus:border-white/30 focus:bg-black/40 focus:ring-1 focus:ring-white/30"
+                className={`w-full rounded-full border py-2 pl-10 pr-4 text-[14px] outline-none transition-colors duration-200 ${
+                  isHomepage
+                    ? "border-[#E0E2E7] bg-white text-[#17181C] placeholder-[#68717E] focus:border-[#263B63]/45 focus:ring-1 focus:ring-[#263B63]/20 dark:border-[#27292F] dark:bg-[#101114] dark:text-[#F1F1F3] dark:placeholder-[#858892] dark:focus:border-[#3E424D] dark:focus:ring-white/15"
+                    : "border-white/10 bg-black/20 text-white placeholder-white/50 focus:border-white/30 focus:bg-black/40 focus:ring-1 focus:ring-white/30"
+                }`}
               />
 
               {/* Desktop Search Dropdown */}
@@ -281,7 +338,11 @@ export default function Navbar() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
-                    className="absolute top-full left-0 mt-2 w-full overflow-hidden rounded-xl border border-black/10 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0B1528] z-[60]"
+                    className={`absolute top-full left-0 mt-2 w-full overflow-hidden rounded-xl border shadow-xl z-[60] ${
+                      isHomepage
+                        ? "border-[#E0E2E7] bg-white dark:border-[#27292F] dark:bg-[#101114]"
+                        : "border-black/10 bg-white dark:border-white/10 dark:bg-[#0B1528]"
+                    }`}
                   >
                     {filteredUniversities.length > 0 ? (
                       <div className="flex max-h-[300px] flex-col overflow-y-auto p-2">
@@ -337,8 +398,8 @@ export default function Navbar() {
           </div>
 
           {/* Center-Right: Desktop Navigation */}
-          <div className="hidden items-center md:flex lg:gap-8 gap-4">
-            <nav className="flex items-center gap-8">
+          <div className="hidden items-center md:flex gap-3 lg:gap-8">
+            <nav className="flex items-center gap-3.5 lg:gap-8">
               {navLinks.map((link) => {
                 const isActive =
                   (pathname === "/" &&
@@ -362,17 +423,25 @@ export default function Navbar() {
                           ? "h-[19px] w-[19px]"
                           : "h-[22px] w-[22px]"
                       } ${
-                        isActive
-                          ? "text-white"
-                          : "text-white/75 group-hover:text-white group-hover:scale-110"
+                        isHomepage
+                          ? isActive
+                            ? "text-[#17181C] dark:text-[#F1F1F3]"
+                            : "text-[#525864] group-hover:text-[#17181C] dark:text-[#A1A1AA] dark:group-hover:text-[#F1F1F3]"
+                          : isActive
+                            ? "text-white"
+                            : "text-white/75 group-hover:scale-110 group-hover:text-white"
                       }`}
                       strokeWidth={isActive ? 2.5 : 2}
                     />
                     <span
                       className={`text-[12px] font-semibold tracking-wide transition-colors duration-300 ${
-                        isActive
-                          ? "text-white"
-                          : "text-white/80 group-hover:text-white"
+                        isHomepage
+                          ? isActive
+                            ? "text-[#17181C] dark:text-[#F1F1F3]"
+                            : "text-[#525864] group-hover:text-[#17181C] dark:text-[#A1A1AA] dark:group-hover:text-[#F1F1F3]"
+                          : isActive
+                            ? "text-white"
+                            : "text-white/80 group-hover:text-white"
                       }`}
                     >
                       {link.label}
@@ -382,7 +451,11 @@ export default function Navbar() {
                     {isActive && (
                       <motion.div
                         layoutId="activeMinimalLine"
-                        className="absolute -bottom-[12px] h-[3px] w-full rounded-t-full bg-white shadow-[0_-1px_2px_rgba(255,255,255,0.1)]"
+                        className={`absolute -bottom-[12px] h-[2.5px] w-full rounded-t-full ${
+                          isHomepage
+                            ? "bg-[#17181C] dark:bg-[#F1F1F3]"
+                            : "bg-white shadow-[0_-1px_2px_rgba(255,255,255,0.1)]"
+                        }`}
                         transition={{
                           type: "spring",
                           stiffness: 400,
@@ -397,14 +470,18 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Actions */}
-          <div className="hidden items-center gap-4 md:flex">
+          <div className="hidden items-center gap-2.5 lg:gap-4 md:flex">
             {mounted && (
               <button
                 onClick={() =>
                   setTheme(currentTheme === "dark" ? "light" : "dark")
                 }
                 aria-label="Toggle theme"
-                className="flex h-[36px] w-[36px] items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-black/[0.02] shadow-[inset_0_1px_3px_rgba(0,0,0,0.06)] transition-all hover:border-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:border-white/15 dark:bg-black/20 dark:shadow-[inset_0_2px_6px_rgba(0,0,0,0.3)] dark:hover:border-white/25 dark:focus-visible:ring-white/50"
+                className={
+                  isHomepage
+                    ? "flex h-[36px] w-[36px] items-center justify-center overflow-hidden rounded-lg border border-[#E0E2E7] bg-white transition-colors duration-200 hover:border-[#C8CDD6] hover:bg-[#F1F2F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:border-[#27292F] dark:bg-[#101114] dark:hover:border-[#383C46] dark:hover:bg-[#15171B] dark:focus-visible:ring-white/40"
+                    : "flex h-[36px] w-[36px] items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-black/[0.02] shadow-[inset_0_1px_3px_rgba(0,0,0,0.06)] transition-all hover:border-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:border-white/15 dark:bg-black/20 dark:shadow-[inset_0_2px_6px_rgba(0,0,0,0.3)] dark:hover:border-white/25 dark:focus-visible:ring-white/50"
+                }
               >
                 {currentTheme !== "dark" ? (
                   <Sun
@@ -422,7 +499,11 @@ export default function Navbar() {
 
             <Link
               href="/sign-in"
-              className="flex h-[36px] items-center justify-center rounded-[18px] border border-black/10 bg-gradient-to-b from-black/[0.01] to-black/[0.05] px-6 text-[14px] font-semibold text-white shadow-[inset_0_1px_0px_rgba(255,255,255,0.6),0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-md transition-all duration-300 hover:-translate-y-[0.5px] hover:border-black/20 hover:shadow-[inset_0_1px_0px_rgba(255,255,255,0.8),0_2px_6px_rgba(0,0,0,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:border-white/10 dark:from-white/[0.08] dark:to-white/[0.01] dark:shadow-[inset_0_1px_0px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.2)] dark:hover:border-white/20 dark:hover:shadow-[inset_0_1px_0px_rgba(255,255,255,0.15),0_2px_8px_rgba(0,0,0,0.3)] dark:focus-visible:ring-white/50"
+              className={
+                isHomepage
+                  ? "flex h-[36px] items-center justify-center rounded-lg border border-[#E0E2E7] bg-white px-5 text-[13.5px] font-medium text-[#17181C] transition-colors duration-200 hover:border-[#C8CDD6] hover:bg-[#F1F2F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:border-[#27292F] dark:bg-[#15171B] dark:text-[#F1F1F3] dark:hover:border-[#383C46] dark:hover:bg-[#1C1F25] dark:focus-visible:ring-white/40"
+                  : "flex h-[36px] items-center justify-center rounded-[18px] border border-black/10 bg-gradient-to-b from-black/[0.01] to-black/[0.05] px-6 text-[14px] font-semibold text-white shadow-[inset_0_1px_0px_rgba(255,255,255,0.6),0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-md transition-all duration-300 hover:-translate-y-[0.5px] hover:border-black/20 hover:shadow-[inset_0_1px_0px_rgba(255,255,255,0.8),0_2px_6px_rgba(0,0,0,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:border-white/10 dark:from-white/[0.08] dark:to-white/[0.01] dark:shadow-[inset_0_1px_0px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.2)] dark:hover:border-white/20 dark:hover:shadow-[inset_0_1px_0px_rgba(255,255,255,0.15),0_2px_8px_rgba(0,0,0,0.3)] dark:focus-visible:ring-white/50"
+              }
             >
               Sign In
             </Link>
@@ -437,7 +518,11 @@ export default function Navbar() {
                 setIsOpen(false); // Close menu if search is opened
               }}
               aria-label="Toggle mobile search"
-              className="rounded-xl p-2 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:focus-visible:ring-white/50"
+              className={`rounded-xl p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 ${
+                isHomepage
+                  ? "text-[#17181C] hover:bg-black/5 focus-visible:ring-[#263B63]/40 dark:text-[#F1F1F3] dark:hover:bg-white/10 dark:focus-visible:ring-white/40"
+                  : "text-white hover:bg-white/10 focus-visible:ring-[#1D4ED8]/50 dark:focus-visible:ring-white/50"
+              }`}
             >
               <Search className="h-5 w-5" />
             </button>
@@ -451,7 +536,11 @@ export default function Navbar() {
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
               aria-label={isOpen ? "Close menu" : "Open menu"}
-              className="rounded-xl p-2 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:focus-visible:ring-white/50"
+              className={`rounded-xl p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 ${
+                isHomepage
+                  ? "text-[#17181C] hover:bg-black/5 focus-visible:ring-[#263B63]/40 dark:text-[#F1F1F3] dark:hover:bg-white/10 dark:focus-visible:ring-white/40"
+                  : "text-white hover:bg-white/10 focus-visible:ring-[#1D4ED8]/50 dark:focus-visible:ring-white/50"
+              }`}
             >
               {isOpen ? (
                 <X className="h-6 w-6" />
@@ -471,7 +560,11 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-border/50 bg-background/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#091A40]/95 md:hidden"
+            className={`overflow-hidden border-t md:hidden ${
+              isHomepage
+                ? "border-[#E0E2E7] bg-[#FAFAFB] dark:border-[#27292F] dark:bg-[#0C0D0F]"
+                : "border-border/50 bg-background/95 backdrop-blur-xl dark:border-[#292C34] dark:bg-[#091A40]/95"
+            }`}
           >
             <div className="px-6 py-4 relative z-50">
               <div className="relative">
@@ -482,7 +575,11 @@ export default function Navbar() {
                   value={searchQuery}
                   onChange={handleSearchChange}
                   onKeyDown={handleSearchKeyDown}
-                  className="w-full rounded-full border border-black/10 bg-black/5 py-2.5 pl-10 pr-4 text-[14px] text-foreground placeholder-muted-foreground/70 outline-none transition-all focus:border-blue-500/50 focus:bg-background focus:ring-1 focus:ring-blue-500/50 dark:border-white/10 dark:bg-black/20 dark:text-white dark:placeholder-white/50 dark:focus:border-white/30 dark:focus:bg-black/40"
+                  className={
+                    isHomepage
+                      ? "w-full rounded-full border border-[#E0E2E7] bg-white py-2.5 pl-10 pr-4 text-[14px] text-[#17181C] placeholder-[#68717E] outline-none transition-colors focus:border-[#263B63]/45 focus:ring-1 focus:ring-[#263B63]/20 dark:border-[#27292F] dark:bg-[#101114] dark:text-[#F1F1F3] dark:placeholder-[#858892] dark:focus:border-[#3E424D]"
+                      : "w-full rounded-full border border-black/10 bg-black/5 py-2.5 pl-10 pr-4 text-[14px] text-foreground placeholder-muted-foreground/70 outline-none transition-all focus:border-blue-500/50 focus:bg-background focus:ring-1 focus:ring-blue-500/50 dark:border-white/10 dark:bg-black/20 dark:text-white dark:placeholder-white/50 dark:focus:border-white/30 dark:focus:bg-black/40"
+                  }
                   autoFocus
                 />
 
@@ -493,7 +590,11 @@ export default function Navbar() {
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
-                      className="mt-3 w-full overflow-hidden rounded-xl border border-black/10 bg-white shadow-xl dark:border-white/10 dark:bg-[#0B1528]"
+                      className={`mt-3 w-full overflow-hidden rounded-xl border shadow-xl ${
+                        isHomepage
+                          ? "border-[#E0E2E7] bg-white dark:border-[#27292F] dark:bg-[#101114]"
+                          : "border-black/10 bg-white dark:border-white/10 dark:bg-[#0B1528]"
+                      }`}
                     >
                       {filteredUniversities.length > 0 ? (
                         <div className="flex max-h-[300px] flex-col overflow-y-auto p-2">
@@ -562,8 +663,12 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-black/10 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#091A40]/95 md:hidden"
+            transition={{ duration: 0.2 }}
+            className={`overflow-hidden border-t md:hidden ${
+              isHomepage
+                ? "border-[#E0E2E7] bg-[#FAFAFB] dark:border-[#27292F] dark:bg-[#0C0D0F]"
+                : "border-black/10 bg-white/95 backdrop-blur-xl dark:border-[#292C34] dark:bg-[#091A40]/95"
+            }`}
           >
             <div className="space-y-1 px-6 py-6">
               {navLinks.map((link) => {
@@ -582,10 +687,14 @@ export default function Navbar() {
                       handleNavClick(e, link.href);
                       setIsOpen(false);
                     }}
-                    className={`block rounded-xl px-4 py-3 text-[15px] font-medium tracking-[0.02em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:focus-visible:ring-white/50 ${
-                      isActive
-                        ? "bg-slate-100 text-slate-900 dark:bg-white/5 dark:text-white"
-                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-[#AFC8FF] dark:hover:bg-white/5 dark:hover:text-white"
+                    className={`block rounded-lg px-4 py-3 text-[15px] font-medium tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 ${
+                      isHomepage
+                        ? isActive
+                          ? "bg-[#F1F2F5] text-[#17181C] dark:bg-[#15171B] dark:text-[#F1F1F3]"
+                          : "text-[#525864] hover:bg-[#F1F2F5]/70 hover:text-[#17181C] focus-visible:ring-[#263B63]/40 dark:text-[#A1A1AA] dark:hover:bg-[#15171B] dark:hover:text-[#F1F1F3] dark:focus-visible:ring-white/40"
+                        : isActive
+                          ? "bg-slate-100 text-slate-900 focus-visible:ring-[#1D4ED8]/50 dark:bg-white/5 dark:text-white dark:focus-visible:ring-white/50"
+                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 focus-visible:ring-[#1D4ED8]/50 dark:text-[#AFC8FF] dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:ring-white/50"
                     }`}
                   >
                     {link.label}
@@ -593,17 +702,33 @@ export default function Navbar() {
                 );
               })}
 
-              <div className="mt-6 flex flex-col gap-3 border-t border-black/10 pt-6 dark:border-white/10">
+              <div
+                className={`mt-6 flex flex-col gap-3 border-t pt-6 ${
+                  isHomepage
+                    ? "border-[#E0E2E7] dark:border-[#27292F]"
+                    : "border-black/10 dark:border-white/10"
+                }`}
+              >
                 <button
                   onClick={() =>
                     setTheme(currentTheme === "dark" ? "light" : "dark")
                   }
                   aria-label="Toggle theme"
-                  className="flex w-full items-center justify-between rounded-xl p-3 text-base font-medium text-slate-900 transition-colors hover:bg-slate-50 dark:text-white/90 dark:hover:bg-white/10"
+                  className={`flex w-full items-center justify-between rounded-lg p-3 text-base font-medium transition-colors ${
+                    isHomepage
+                      ? "text-[#17181C] hover:bg-[#F1F2F5] dark:text-[#F1F1F3] dark:hover:bg-[#15171B]"
+                      : "text-slate-900 hover:bg-slate-50 dark:text-white/90 dark:hover:bg-white/10"
+                  }`}
                 >
                   <span>Theme</span>
                   {mounted && (
-                    <div className="flex h-[34px] w-[68px] items-center overflow-hidden rounded-xl border border-black/10 bg-transparent dark:border-white/25">
+                    <div
+                      className={`flex h-[34px] w-[68px] items-center overflow-hidden rounded-lg border bg-transparent ${
+                        isHomepage
+                          ? "border-[#E0E2E7] dark:border-[#27292F]"
+                          : "border-black/10 dark:border-white/25"
+                      }`}
+                    >
                       <div
                         className={`flex h-full w-1/2 items-center justify-center transition-colors ${currentTheme !== "dark" ? "bg-black/5 dark:bg-white/20" : ""}`}
                       >
@@ -627,15 +752,23 @@ export default function Navbar() {
                 <Link
                   href="/sign-in"
                   onClick={() => setIsOpen(false)}
-                  className="w-full rounded-xl border border-black/15 px-4 py-3 text-center text-[15px] font-semibold text-slate-900 transition-all duration-200 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:border-white/25 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/50"
+                  className={
+                    isHomepage
+                      ? "w-full rounded-lg border border-[#E0E2E7] bg-white px-4 py-3 text-center text-[15px] font-medium text-[#17181C] transition-colors duration-200 hover:bg-[#F1F2F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:border-[#27292F] dark:bg-[#15171B] dark:text-[#F1F1F3] dark:hover:bg-[#1C1F25] dark:focus-visible:ring-white/40"
+                      : "w-full rounded-xl border border-black/15 px-4 py-3 text-center text-[15px] font-semibold text-slate-900 transition-all duration-200 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:border-white/25 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/50"
+                  }
                 >
                   Sign In
                 </Link>
 
                 <Link
-                  href="/subjects"
+                  href="/rgpv"
                   onClick={() => setIsOpen(false)}
-                  className="w-full rounded-xl bg-[#1D4ED8] px-4 py-3 text-center text-[15px] font-semibold text-white shadow-sm transition-all duration-250 hover:bg-[#1E40AF] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:bg-white dark:text-[#0B1528] dark:hover:bg-[#F4F5F7] dark:focus-visible:ring-white/50"
+                  className={
+                    isHomepage
+                      ? "w-full rounded-lg bg-[#17181C] px-4 py-3 text-center text-[15px] font-medium text-[#FAFAFB] transition-colors duration-200 hover:bg-[#263B63] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:bg-[#F1F1F3] dark:text-[#08090A] dark:hover:bg-white dark:focus-visible:ring-white/40"
+                      : "w-full rounded-xl bg-[#1D4ED8] px-4 py-3 text-center text-[15px] font-semibold text-white shadow-sm transition-all duration-250 hover:bg-[#1E40AF] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:bg-white dark:text-[#0B1528] dark:hover:bg-[#F4F5F7] dark:focus-visible:ring-white/50"
+                  }
                 >
                   Start Learning
                 </Link>

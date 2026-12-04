@@ -53,6 +53,7 @@
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.6.0",
     "tesseract.js": "^7.0.0",
+    "three": "^0.187.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
@@ -60,6 +61,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
     "eslint": "^9.39.4",
     "eslint-config-next": "16.2.9",
     "prettier": "^3.8.4",

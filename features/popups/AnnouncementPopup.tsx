@@ -1,14 +1,26 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
-import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import Image, { type StaticImageData } from "next/image";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
+
+function subscribeReducedMotion(onChange: () => void) {
+  if (typeof window === "undefined") return () => {};
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
+function getReducedMotionSnapshot() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 // ─── Types ────────────────────────────────────────────────────────────────
 
 interface AnnouncementPopupProps {
-  imageSrc: string;
+  imageSrc: string | StaticImageData;
   imageAlt?: string;
   registrationUrl: string;
 
@@ -64,7 +76,11 @@ export default function AnnouncementPopup({
 
   const titleId = useId();
   const dialogId = useId();
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false
+  );
 
   const safeRegistrationUrl = getSafeHttpsUrl(registrationUrl);
 
@@ -115,7 +131,7 @@ export default function AnnouncementPopup({
     document.body.style.overflow = "hidden";
 
     const focusTimer = window.setTimeout(() => {
-      closeButtonRef.current?.focus();
+      closeButtonRef.current?.focus({ preventScroll: true });
     }, 50);
 
     const getFocusableElements = (): HTMLElement[] => {
@@ -190,7 +206,7 @@ export default function AnnouncementPopup({
 
       // Restore focus only when the previous element still exists.
       if (previouslyFocused?.isConnected) {
-        previouslyFocused.focus();
+        previouslyFocused.focus({ preventScroll: true });
       }
 
       previousFocusRef.current = null;
@@ -208,7 +224,8 @@ export default function AnnouncementPopup({
   // ─── Render ───────────────────────────────────────────────────────────
 
   return (
-    <AnimatePresence>
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence>
       {isOpen && (
         <motion.div
           className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-slate-950/75 p-3 sm:p-6"
@@ -291,8 +308,8 @@ export default function AnnouncementPopup({
                 <Image
                   src={imageSrc}
                   alt={imageAlt}
-                  width={1088}
-                  height={1360}
+                  width={typeof imageSrc === "string" ? 1088 : imageSrc.width}
+                  height={typeof imageSrc === "string" ? 1360 : imageSrc.height}
                   priority
                   sizes="(max-width: 480px) 94vw, 440px"
                   className="mx-auto block h-auto w-auto max-w-full max-h-[calc(94dvh-150px)] object-contain"
@@ -303,8 +320,8 @@ export default function AnnouncementPopup({
                 <Image
                   src={imageSrc}
                   alt={imageAlt}
-                  width={1088}
-                  height={1360}
+                  width={typeof imageSrc === "string" ? 1088 : imageSrc.width}
+                  height={typeof imageSrc === "string" ? 1360 : imageSrc.height}
                   priority
                   sizes="(max-width: 480px) 94vw, 440px"
                   className="mx-auto block h-auto w-auto max-w-full max-h-[calc(94dvh-150px)] object-contain"
@@ -342,5 +359,6 @@ export default function AnnouncementPopup({
         </motion.div>
       )}
     </AnimatePresence>
+    </MotionConfig>
   );
 }
