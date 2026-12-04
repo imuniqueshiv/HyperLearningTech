@@ -1,54 +1,22 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import {
-  Mail,
-  Zap,
-  Shield,
-  Users,
-  Bell,
-  Globe,
-  Landmark,
-  BookOpen,
-  UserRound,
-  Info,
-  Phone,
-  Calculator,
-} from "lucide-react";
+import { Mail } from "lucide-react";
 import ConciseFooter from "@/components/concise-footer";
-
-const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-    <path d="M9 18c-4.51 2-5-2-7-2" />
-  </svg>
-);
 
 const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2.5"
+    strokeWidth="1.8"
     strokeLinecap="round"
     strokeLinejoin="round"
+    aria-hidden="true"
     {...props}
   >
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
@@ -57,34 +25,16 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const TwitterIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
-  </svg>
-);
-
 const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2.5"
+    strokeWidth="1.8"
     strokeLinecap="round"
     strokeLinejoin="round"
+    aria-hidden="true"
     {...props}
   >
     <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
@@ -93,404 +43,314 @@ const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const SocialDropdown = ({
-  icon: Icon,
-  label,
-  links,
-  size = "sm",
-  hoverClass,
-}: {
-  icon: React.ElementType;
-  label: string;
-  links: { name: string; url: string }[];
-  size?: "sm" | "md";
-  hoverClass?: string;
-}) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+const WhatsappIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+    <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+  </svg>
+);
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    {...props}
+  >
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
 
-  const baseClasses =
-    size === "md"
-      ? "group flex h-[36px] w-[36px] items-center justify-center rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.01] text-slate-500 dark:text-slate-400 shadow-sm dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.02)] transition-all duration-300 ease-out hover:-translate-y-0.5 "
-      : "group flex h-[28px] w-[28px] sm:h-[32px] sm:w-[32px] items-center justify-center rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.01] text-slate-500 dark:text-slate-400 shadow-sm dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.02)] transition-all duration-300 ease-out hover:-translate-y-0.5 ";
+const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+    <path d="M9 18c-4.51 2-5-2-7-2" />
+  </svg>
+);
 
-  const btnClasses =
-    baseClasses +
-    (hoverClass ||
-      "hover:border-blue-500/40 dark:hover:border-blue-500/40 hover:bg-blue-50 dark:hover:bg-blue-500/5 hover:text-blue-600 dark:hover:text-blue-400 hover:shadow-md dark:hover:shadow-[0_0_15px_rgba(59,130,246,0.2),inset_0_1px_1px_rgba(255,255,255,0.1)]");
+interface FooterLinkItem {
+  name: string;
+  href: string;
+  external?: boolean;
+}
 
-  const iconClasses =
-    size === "md"
-      ? "h-[17px] w-[17px] transition-transform duration-300 group-hover:scale-105"
-      : "h-[13px] w-[13px] sm:h-[16px] sm:w-[16px] transition-transform duration-300 group-hover:scale-105";
+const footerColumns: { title: string; links: FooterLinkItem[] }[] = [
+  {
+    title: "Platform",
+    links: [
+      { name: "RGPV Engineering Hub", href: "/rgpv" },
+      { name: "Subjects & Syllabus", href: "/subjects" },
+      { name: "Previous Year Questions", href: "/rgpv" },
+      { name: "AI Learning Assistant", href: "/about" },
+      { name: "Target CGPA", href: "/cgpa-calculator" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { name: "About Us", href: "/about" },
+      { name: "Our Vision", href: "/about" },
+      { name: "Creators", href: "/creators" },
+      { name: "Contact Us", href: "/contact" },
+      {
+        name: "Partner With Us",
+        href: "mailto:admin@hyperlearningtech.in?subject=Partnership%20Inquiry%20-%20Hyper%20Learning%20Tech",
+        external: true,
+      },
+    ],
+  },
+  {
+    title: "Community",
+    links: [
+      { name: "Get Involved", href: "/creators" },
+      {
+        name: "Contribute to HyperLearningTech",
+        href: "https://github.com/imuniqueshiv/HyperLearningTech",
+        external: true,
+      },
+      {
+        name: "Join Our Community",
+        href: "https://chat.whatsapp.com/GdDFUTaQfAV2Yns76O5bOC",
+        external: true,
+      },
+      {
+        name: "Support Us",
+        href: "mailto:admin@hyperlearningtech.in?subject=Supporting%20Hyper%20Learning%20Tech",
+        external: true,
+      },
+      { name: "Share Feedback", href: "/contact" },
+    ],
+  },
+  {
+    title: "Resources & Support",
+    links: [
+      {
+        name: "Help & Support",
+        href: "mailto:admin@hyperlearningtech.in?subject=Help%20%26%20Support%20-%20Hyper%20Learning%20Tech",
+        external: true,
+      },
+      { name: "Student Login", href: "/sign-in" },
+      { name: "Privacy Policy", href: "/privacy" },
+      { name: "Report an Issue", href: "/contact" },
+    ],
+  },
+];
 
-  return (
-    <div className="relative" ref={dropdownRef}>
-      <button
-        onClick={(e) => {
-          e.preventDefault();
-          setIsOpen(!isOpen);
-        }}
-        aria-label={label}
-        className={btnClasses}
-      >
-        <Icon className={iconClasses} />
-      </button>
-
-      {isOpen && (
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-[150px] rounded-[14px] border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#0a101f]/90 shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.05)] backdrop-blur-xl z-50 overflow-hidden transform animate-in fade-in zoom-in-95 duration-200">
-          <div className="p-1.5 flex flex-col gap-1">
-            {links.map((link: { name: string; url: string }, i: number) => (
-              <a
-                key={i}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsOpen(false)}
-                className="block px-3 py-2 text-[12px] font-medium text-slate-600 dark:text-slate-300 rounded-[10px] hover:bg-slate-100 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
-          </div>
-          {/* Small arrow indicator */}
-          <div className="absolute -bottom-[5px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 border-r border-b border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#0a101f]/90 backdrop-blur-xl"></div>
-        </div>
-      )}
-    </div>
-  );
-};
+const socialLinks = [
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/hyperlearningtech/?viewAsMember=true",
+    icon: LinkedinIcon,
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/hyperlearningtech/",
+    icon: InstagramIcon,
+  },
+  {
+    name: "WhatsApp Community",
+    href: "https://chat.whatsapp.com/GdDFUTaQfAV2Yns76O5bOC",
+    icon: WhatsappIcon,
+  },
+  {
+    name: "X",
+    href: "https://x.com/HLTechOfficial",
+    icon: XIcon,
+  },
+  {
+    name: "GitHub",
+    href: "https://github.com/imuniqueshiv/HyperLearningTech",
+    icon: GithubIcon,
+  },
+];
 
 const AUTH_ROUTES = ["/sign-in", "/sign-up"];
 
 function FullFooter() {
+  const linkClass =
+    "inline-flex min-h-[28px] items-center rounded-sm text-[13.5px] font-normal leading-[1.35] text-[#525864] dark:text-[#A1A1AA] transition-colors duration-150 hover:text-[#17181C] dark:hover:text-[#F1F1F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/45 dark:focus-visible:ring-white/40";
+
   return (
-    <footer className="relative border-t border-[#D8E2F0] dark:border-white/[0.04] bg-[#F5F7FF] dark:bg-gradient-to-b dark:from-[#0B132B] dark:to-[#040814] overflow-x-clip">
-      {/* Background elements wrapper with overflow-hidden to prevent scroll overflow */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Light Mode Bottom Radial Glow */}
-        <div className="hidden md:block absolute bottom-[-150px] left-1/2 -translate-x-1/2 w-[80%] h-[400px] bg-gradient-to-t from-blue-500/15 to-transparent blur-[100px] rounded-full dark:hidden" />
-
-        {/* Premium ambient light effect at the top */}
-        <div className="absolute top-0 inset-x-0 flex justify-center">
-          <div className="w-[80%] h-[1px] bg-gradient-to-r from-transparent via-blue-500/10 dark:via-blue-500/20 to-transparent" />
-          <div className="hidden md:block absolute top-0 w-[40%] h-[150px] bg-blue-500/5 blur-[120px] rounded-full" />
-        </div>
-      </div>
-
-      {/* Premium Outer wrapper */}
-      <div className="relative mx-auto max-w-[1600px] px-4 py-7 sm:px-6 sm:py-10 md:px-12 lg:px-16 xl:px-20 z-10">
-        {/* Top Section */}
-        <div className="flex flex-col lg:flex-row lg:justify-between gap-8 lg:gap-8 xl:gap-16">
-          {/* Brand - Flexible Width */}
-          <div className="flex flex-col lg:max-w-[280px]">
+    <footer className="relative border-t border-[#E0E2E7] dark:border-[#25272B] bg-[#FAFAFB] dark:bg-[#090A0B] overflow-x-clip font-[family-name:var(--font-geist-sans),ui-sans-serif,system-ui,sans-serif]">
+      <div className="mx-auto max-w-[1280px] px-5 pt-14 pb-6 sm:px-8 lg:px-10 lg:pt-16">
+        {/* Top Multi-Column Layout */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Brand, Contact & Social Column */}
+          <div className="flex flex-col lg:col-span-4">
             <Link
               href="/"
-              className="group inline-flex items-center gap-3 sm:gap-3.5 w-fit"
+              className="group inline-flex w-fit items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/45 dark:focus-visible:ring-white/40"
             >
-              <div className="relative flex h-[44px] w-[44px] sm:h-[54px] sm:w-[54px] items-center justify-center overflow-hidden rounded-[12px] sm:rounded-[14px] transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.02]">
+              <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg">
                 <Image
                   src="/hl-logo.png"
                   alt="Hyper Learning Tech Logo"
-                  width={46}
-                  height={46}
-                  className="object-contain dark:brightness-[1.8] dark:drop-shadow-[0_0_8px_rgba(255,255,255,0.3)] w-[38px] h-[38px] sm:w-[46px] sm:h-[46px]"
+                  width={36}
+                  height={36}
+                  className="h-8 w-8 object-contain dark:hidden"
+                />
+                <Image
+                  src="/hl-logo-dark.png"
+                  alt="Hyper Learning Tech Logo"
+                  width={36}
+                  height={36}
+                  className="hidden h-8 w-8 object-contain dark:block"
                 />
               </div>
               <div>
-                <h2 className="text-[20px] sm:text-[23px] font-bold tracking-tight text-slate-900 dark:text-transparent dark:bg-gradient-to-r dark:from-white dark:to-white/70 dark:bg-clip-text transition-all duration-300">
-                  <span className="transition-colors duration-300 group-hover:text-blue-600 dark:group-hover:text-blue-400">
-                    Hyper Learning
-                  </span>{" "}
-                  Tech
-                </h2>
-                <p className="text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.2em] uppercase text-blue-500 dark:text-indigo-300 mt-0.5">
-                  AI-Powered Learning
+                <p className="text-[17px] font-semibold leading-tight tracking-[-0.02em] text-[#17181C] dark:text-[#F1F1F3]">
+                  Hyper Learning Tech
+                </p>
+                <p className="mt-0.5 text-[11.5px] font-medium text-[#68717E] dark:text-[#858892]">
+                  AI-Powered Learning Platform
                 </p>
               </div>
             </Link>
 
-            <p className="mt-3.5 sm:mt-5 max-w-[240px] text-[11.5px] sm:text-[12.5px] leading-[1.6] text-slate-700 dark:text-slate-200 font-medium">
-              AI-powered RGPV learning for engineering students.
+            <p className="mt-4 max-w-[28ch] text-[13.5px] leading-[1.6] text-[#525864] dark:text-[#A1A1AA]">
+              Designed to progress, upskill, and grow.
             </p>
 
-            <div className="mt-4 sm:mt-7 flex items-center gap-2.5 sm:gap-3">
-              <a
-                href="mailto:hyperlearningtech@gmail.com"
-                className="group flex h-[34px] w-[34px] sm:h-[40px] sm:w-[40px] items-center justify-center rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.01] text-slate-500 dark:text-slate-400 shadow-sm dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.02)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-blue-200 dark:hover:border-red-500/40 hover:bg-blue-50 dark:hover:bg-red-500/5 hover:text-blue-600 dark:hover:text-red-400 hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] dark:hover:shadow-[0_0_15px_rgba(239,68,68,0.2),inset_0_1px_1px_rgba(255,255,255,0.1)]"
-                aria-label="Email"
-              >
-                <Mail
-                  strokeWidth={2.5}
-                  className="h-[16px] w-[16px] sm:h-[19px] sm:w-[19px]"
-                />
-              </a>
-              <a
-                href="https://github.com/imuniqueshiv"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex h-[34px] w-[34px] sm:h-[40px] sm:w-[40px] items-center justify-center rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.01] text-slate-500 dark:text-slate-400 shadow-sm dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.02)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-blue-200 dark:hover:border-white/40 hover:bg-blue-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-white hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] dark:hover:shadow-[0_0_15px_rgba(255,255,255,0.15),inset_0_1px_1px_rgba(255,255,255,0.1)]"
-                aria-label="GitHub"
-              >
-                <GithubIcon className="h-[16px] w-[16px] sm:h-[19px] sm:w-[19px] transition-transform duration-300 group-hover:scale-105" />
-              </a>
-              <a
-                href="https://twitter.com/imuniqueshiv"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex h-[34px] w-[34px] sm:h-[40px] sm:w-[40px] items-center justify-center rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.01] text-slate-500 dark:text-slate-400 shadow-sm dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.02)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-blue-200 dark:hover:border-sky-500/40 hover:bg-blue-50 dark:hover:bg-sky-500/5 hover:text-blue-600 dark:hover:text-sky-400 hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] dark:hover:shadow-[0_0_15px_rgba(14,165,233,0.2),inset_0_1px_1px_rgba(255,255,255,0.1)]"
-                aria-label="Twitter"
-              >
-                <TwitterIcon className="h-[16px] w-[16px] sm:h-[19px] sm:w-[19px] transition-transform duration-300 group-hover:scale-105" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/shiv-raj-singh-387973299/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex h-[34px] w-[34px] sm:h-[40px] sm:w-[40px] items-center justify-center rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.01] text-slate-500 dark:text-slate-400 shadow-sm dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.02)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-blue-200 dark:hover:border-[#0A66C2]/40 hover:bg-blue-50 dark:hover:bg-[#0A66C2]/5 hover:text-blue-600 dark:hover:text-[#0A66C2] hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] dark:hover:shadow-[0_0_15px_rgba(10,102,194,0.3),inset_0_1px_1px_rgba(255,255,255,0.1)]"
-                aria-label="LinkedIn"
-              >
-                <LinkedinIcon className="h-[16px] w-[16px] sm:h-[19px] sm:w-[19px] transition-transform duration-300 group-hover:scale-105" />
-              </a>
-            </div>
-          </div>
-
-          {/* Navigation Container */}
-          <div className="grid grid-cols-2 gap-6 min-[400px]:gap-8 sm:gap-20 xl:pr-10 w-full lg:w-auto mt-2 sm:mt-4 lg:mt-0">
-            {/* Platform */}
-            <div className="flex flex-col">
-              <h3 className="mb-2.5 sm:mb-4 text-[11.5px] sm:text-[13px] font-extrabold uppercase tracking-[0.14em] text-slate-900 dark:text-white">
-                Platform
+            {/* Get in Touch */}
+            <div className="mt-7">
+              <h3 className="text-[12px] font-medium tracking-[-0.01em] text-[#17181C] dark:text-[#F1F1F3]">
+                Get in Touch
               </h3>
-              <div className="mb-3.5 sm:mb-5 h-[1.5px] w-[20px] sm:w-[23px] rounded-full bg-slate-200 dark:bg-transparent dark:bg-gradient-to-r dark:from-blue-500 dark:to-indigo-500/50" />
-              <ul className="space-y-2 sm:space-y-3.5">
-                {[
-                  {
-                    name: "RGPV Engineering Hub",
-                    href: "/rgpv",
-                    icon: Landmark,
-                  },
-                  {
-                    name: "Subjects & Syllabus",
-                    href: "/subjects",
-                    icon: BookOpen,
-                  },
-                  {
-                    name: "Target CGPA",
-                    href: "/cgpa-calculator",
-                    icon: Calculator,
-                  },
-                  { name: "Student Login", href: "/sign-in", icon: UserRound },
-                ].map((item) => (
-                  <li key={item.name}>
-                    <Link
-                      href={item.href}
-                      className="group flex w-fit items-center text-[12.5px] min-[390px]:text-[13.5px] sm:text-[15px] font-semibold text-slate-700 dark:text-slate-300 transition-all duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:translate-x-1 hover:text-blue-600 dark:hover:text-white whitespace-nowrap"
-                    >
-                      <item.icon
-                        className="mr-2 sm:mr-3 h-[14px] w-[14px] sm:h-[18px] sm:w-[18px] text-slate-400 dark:text-slate-500 transition-all duration-300 group-hover:text-blue-500 dark:group-hover:text-blue-400 group-hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)]"
-                        strokeWidth={2}
-                      />
-                      {item.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Company */}
-            <div className="flex flex-col">
-              <h3 className="mb-2.5 sm:mb-4 text-[11.5px] sm:text-[13px] font-extrabold uppercase tracking-[0.14em] text-slate-900 dark:text-white">
-                Company
-              </h3>
-              <div className="mb-3.5 sm:mb-5 h-[2px] w-[22px] sm:w-[28px] rounded-full bg-slate-300 dark:bg-transparent dark:bg-gradient-to-r dark:from-blue-400 dark:to-indigo-400/50" />
-              <ul className="space-y-2 sm:space-y-3.5">
-                {[
-                  {
-                    name: "About",
-                    href: "/about",
-                    icon: Info,
-                  },
-                  { name: "Contact", href: "/contact", icon: Phone },
-                  { name: "Creators", href: "/creators", icon: Users },
-                  { name: "Privacy Policy", href: "/privacy", icon: Shield },
-                ].map((item) => (
-                  <li key={item.name}>
-                    <Link
-                      href={item.href}
-                      className="group flex w-fit items-center text-[12.5px] min-[390px]:text-[13.5px] sm:text-[15px] font-semibold text-slate-700 dark:text-slate-300 transition-all duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:translate-x-1 hover:text-blue-600 dark:hover:text-white whitespace-nowrap"
-                    >
-                      <item.icon
-                        className="mr-2 sm:mr-3 h-[14px] w-[14px] sm:h-[18px] sm:w-[18px] text-slate-400 dark:text-slate-500 transition-all duration-300 group-hover:text-blue-500 dark:group-hover:text-blue-400 group-hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)]"
-                        strokeWidth={2}
-                      />
-                      {item.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Feature Cards — hidden on mobile to prevent GPU glitch */}
-          <div className="hidden md:block w-full mt-8 lg:mt-0 lg:w-[320px] xl:w-[360px] shrink-0 lg:border-l lg:border-slate-200 dark:lg:border-white/[0.03] lg:pl-10">
-            <div className="grid grid-cols-2 gap-3 h-full">
-              {[
-                {
-                  title: "AI-Powered",
-                  desc: "Smarter learning",
-                  icon: Zap,
-                },
-                {
-                  title: "Trusted & Secure",
-                  desc: "Data protected",
-                  icon: Shield,
-                },
-                {
-                  title: "For Engineers",
-                  desc: "Designed by learners",
-                  icon: Users,
-                },
-                {
-                  title: "Always Updated",
-                  desc: "New content added",
-                  icon: Bell,
-                },
-              ].map((feature, idx) => (
-                <div
-                  key={idx}
-                  className="group relative flex h-full min-h-[90px] flex-col items-center justify-center overflow-hidden rounded-[12px] border border-[#D8E2F0] dark:border-white/[0.03] bg-gradient-to-b from-white to-[#FBFCFF] dark:bg-transparent dark:bg-gradient-to-b dark:from-white/[0.04] dark:to-white/[0.01] p-3 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-200 dark:hover:border-blue-500/20"
-                >
-                  <div className="relative mb-2 flex items-center justify-center">
-                    <feature.icon
-                      className="h-[16px] w-[16px] text-blue-600/70 dark:text-blue-400/50 transition-all duration-300 group-hover:scale-110 group-hover:text-blue-500 dark:group-hover:text-blue-300"
-                      strokeWidth={1.5}
+              <ul className="mt-2.5 space-y-2">
+                <li>
+                  <a
+                    href="mailto:admin@hyperlearningtech.in"
+                    className="group inline-flex items-center gap-2 rounded-sm text-[13px] text-[#525864] dark:text-[#A1A1AA] break-all transition-colors duration-150 hover:text-[#17181C] dark:hover:text-[#F1F1F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/45 dark:focus-visible:ring-white/40"
+                  >
+                    <Mail
+                      className="h-3.5 w-3.5 shrink-0 text-[#68717E] dark:text-[#858892] transition-colors duration-150 group-hover:text-[#17181C] dark:group-hover:text-[#F1F1F3]"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
                     />
-                  </div>
+                    <span>admin@hyperlearningtech.in</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:hyperlearningtech@gmail.com"
+                    className="group inline-flex items-center gap-2 rounded-sm text-[13px] text-[#525864] dark:text-[#A1A1AA] break-all transition-colors duration-150 hover:text-[#17181C] dark:hover:text-[#F1F1F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/45 dark:focus-visible:ring-white/40"
+                  >
+                    <Mail
+                      className="h-3.5 w-3.5 shrink-0 text-[#68717E] dark:text-[#858892] transition-colors duration-150 group-hover:text-[#17181C] dark:group-hover:text-[#F1F1F3]"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span>hyperlearningtech@gmail.com</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
 
-                  <h4 className="text-[11px] font-semibold tracking-wide text-slate-700 dark:text-white/60">
-                    {feature.title}
-                  </h4>
-                  <p className="mt-1 text-[9px] leading-[1.3] text-slate-400 dark:text-slate-400/60 font-medium">
-                    {feature.desc}
-                  </p>
-                </div>
+            {/* Unified Social Links */}
+            <div className="mt-6 flex items-center gap-1">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                  title={social.name}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#68717E] dark:text-[#858892] transition-colors duration-150 hover:bg-[#F1F2F5] hover:text-[#17181C] dark:hover:bg-[#15171B] dark:hover:text-[#F1F1F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/45 dark:focus-visible:ring-white/40"
+                >
+                  <social.icon className="h-[17px] w-[17px]" />
+                </a>
               ))}
             </div>
+          </div>
+
+          {/* 4-Column Navigation */}
+          <nav
+            aria-label="Footer navigation"
+            className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-8 lg:gap-8"
+          >
+            {footerColumns.map((column) => (
+              <div key={column.title}>
+                <h3 className="text-[12.5px] font-medium tracking-[-0.01em] text-[#17181C] dark:text-[#F1F1F3]">
+                  {column.title}
+                </h3>
+                <ul className="mt-3.5 space-y-2">
+                  {column.links.map((item) => (
+                    <li key={item.name}>
+                      {item.external ? (
+                        <a
+                          href={item.href}
+                          target={
+                            item.href.startsWith("http") ? "_blank" : undefined
+                          }
+                          rel={
+                            item.href.startsWith("http")
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
+                          className={linkClass}
+                        >
+                          {item.name}
+                        </a>
+                      ) : (
+                        <Link href={item.href} className={linkClass}>
+                          {item.name}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+
+        {/* Bottom Copyright & Disclaimer */}
+        <div className="mt-12 border-t border-[#E0E2E7] dark:border-[#25272B] pt-6">
+          <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between md:gap-6">
+            <p className="text-[12px] text-[#68717E] dark:text-[#858892] shrink-0">
+              © {new Date().getFullYear()} Hyper Learning Tech. All rights
+              reserved.
+            </p>
+            <p className="text-[12px] leading-[1.6] text-[#68717E] dark:text-[#858892] md:text-right">
+              <span className="font-medium text-[#525864] dark:text-[#A1A1AA]">
+                Disclaimer:
+              </span>{" "}
+              Some content may contain errors. Please cross-check and share
+              corrections via our feedback section.
+            </p>
           </div>
         </div>
 
-        {/* Bottom Section */}
-        <div className="mt-6 sm:mt-10 flex h-auto flex-col items-center justify-between gap-3 sm:gap-5 rounded-[16px] sm:rounded-[20px] border border-[#C2D4EA] dark:border-white/[0.05] bg-[#EDF2F8] dark:bg-[#0a101f] md:dark:bg-white/[0.01] md:backdrop-blur-lg px-3.5 py-3.5 sm:px-4 sm:py-4 md:px-6 shadow-sm dark:shadow-none md:dark:shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.04)] lg:h-[48px] lg:flex-row lg:rounded-full lg:px-8 lg:py-0 transition-all hover:border-slate-300 dark:hover:border-white/[0.08]">
-          {/* Left: Copyright */}
-          <p className="text-[10px] sm:text-[11.5px] font-medium text-slate-500 dark:text-slate-400/80 shrink-0 text-center">
-            © {new Date().getFullYear()} Hyper Learning Tech. All rights
-            reserved.
+        {/* Editorial Wordmark Signature */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none overflow-hidden pt-5 sm:pt-7"
+        >
+          <p className="text-center font-semibold uppercase tracking-[0.14em] [word-spacing:0.35em] text-[clamp(0.95rem,4.1vw,3.95rem)] leading-[0.88] text-[#17181C]/[0.06] dark:text-[#F1F1F3]/[0.05] [mask-image:linear-gradient(to_bottom,black_38%,transparent_100%)]">
+            HYPER LEARNING TECH
           </p>
-
-          {/* Center: Disclaimer */}
-          <p className="text-[10px] leading-relaxed sm:text-[11.5px] font-medium text-slate-500 dark:text-slate-400/80 text-center flex-1 mx-0 sm:mx-4">
-            <span className="text-slate-700 dark:text-slate-300 font-semibold">
-              Disclaimer:
-            </span>{" "}
-            Some content may contain errors. Please cross-check and share
-            corrections via our feedback section.
-          </p>
-
-          {/* Right: Socials */}
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-            <span className="text-[9.5px] sm:text-[11px] font-bold tracking-wider uppercase text-slate-900 dark:text-slate-400/80">
-              Follow Us
-            </span>
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              {[
-                {
-                  icon: InstagramIcon,
-                  label: "Instagram",
-                  hoverClass:
-                    "hover:bg-blue-600 hover:border-blue-600 hover:text-white hover:shadow-md dark:hover:border-pink-500/40 dark:hover:bg-pink-500/5 dark:hover:text-pink-400 dark:hover:shadow-[0_0_15px_rgba(236,72,153,0.2),inset_0_1px_1px_rgba(255,255,255,0.1)]",
-                  links: [
-                    {
-                      name: "Nitin's Instagram",
-                      url: "https://www.instagram.com/nitin__.pandey/",
-                    },
-                    {
-                      name: "Ramu's Instagram",
-                      url: "https://www.instagram.com/frrr_ace/",
-                    },
-                  ],
-                },
-                {
-                  icon: LinkedinIcon,
-                  label: "LinkedIn",
-                  hoverClass:
-                    "hover:bg-blue-600 hover:border-blue-600 hover:text-white hover:shadow-md dark:hover:border-[#0A66C2]/40 dark:hover:bg-[#0A66C2]/5 dark:hover:text-[#0A66C2] dark:hover:shadow-[0_0_15px_rgba(10,102,194,0.3),inset_0_1px_1px_rgba(255,255,255,0.1)]",
-                  links: [
-                    {
-                      name: "Nitin's LinkedIn",
-                      url: "https://linkedin.com/in/nitin-mohan-9251ab328",
-                    },
-                    {
-                      name: "Ramu's LinkedIn",
-                      url: "https://www.linkedin.com/in/ramoo-kachhee-9b1616405/",
-                    },
-                  ],
-                },
-                {
-                  icon: GithubIcon,
-                  label: "GitHub",
-                  hoverClass:
-                    "hover:bg-blue-600 hover:border-blue-600 hover:text-white hover:shadow-md dark:hover:border-white/40 dark:hover:bg-white/5 dark:hover:text-white dark:hover:shadow-[0_0_15px_rgba(255,255,255,0.15),inset_0_1px_1px_rgba(255,255,255,0.1)]",
-                  links: [
-                    {
-                      name: "Nitin's GitHub",
-                      url: "https://github.com/nitinmohan18",
-                    },
-                    {
-                      name: "Ramu's GitHub",
-                      url: "https://github.com/RamuuXfree",
-                    },
-                  ],
-                },
-              ].map((social, idx) => (
-                <SocialDropdown
-                  key={idx}
-                  size="sm"
-                  icon={social.icon}
-                  label={social.label}
-                  links={social.links}
-                  hoverClass={social.hoverClass}
-                />
-              ))}
-
-              {/* Direct Link to Nitin's Portfolio */}
-              <a
-                href="https://nitinpandey-portfolio.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex h-[28px] w-[28px] sm:h-[32px] sm:w-[32px] items-center justify-center rounded-full border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.01] text-slate-500 dark:text-slate-400 shadow-sm dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.02)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-blue-600 hover:border-blue-600 hover:text-white hover:shadow-md dark:hover:border-emerald-500/40 dark:hover:bg-emerald-500/5 dark:hover:text-emerald-400 dark:hover:shadow-[0_0_15px_rgba(16,185,129,0.2),inset_0_1px_1px_rgba(255,255,255,0.1)]"
-                aria-label="Portfolio"
-              >
-                <Globe
-                  strokeWidth={2.5}
-                  className="h-[13px] w-[13px] sm:h-[16px] sm:w-[16px] transition-transform duration-300 group-hover:scale-105"
-                />
-              </a>
-            </div>
-          </div>
         </div>
       </div>
     </footer>
