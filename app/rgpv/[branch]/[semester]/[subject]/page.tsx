@@ -1,16 +1,24 @@
+import fs from "node:fs/promises";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight, BookOpen, FileText } from "lucide-react";
-
-import { getSyllabus, getPYQs } from "@/lib/content";
+import { ArrowRight, BookOpen, NotebookText } from "lucide-react";
+import { AcademicBreadcrumb } from "@/components/university/academic-breadcrumb";
+import { getBranchCurriculumConfig } from "@/components/university/branch-curriculum-meta";
+import {
+  ExaminationLibrary,
+  type ExamPaperItem,
+} from "@/components/university/examination-library";
+import {
+  SubjectIllustration,
+  resolveDisciplineKind,
+} from "@/components/university/subject-illustration";
+import { getPYQs, getSyllabus } from "@/lib/content";
 import { toPaperSlug } from "@/lib/content/paper-slug";
-import { buildPageMetadata, formatSemesterLabel } from "@/lib/seo/metadata";
-import { cn } from "@/lib/utils";
+import { getRgpvSubjectFile } from "@/lib/content/rgpv-paths";
 import { branches } from "@/lib/data/branches";
 import { getSubjectsBySemester } from "@/lib/data/subjects";
-import fs from "fs/promises";
-import { getRgpvSubjectFile } from "@/lib/content/rgpv-paths";
+import { buildPageMetadata, formatSemesterLabel } from "@/lib/seo/metadata";
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -94,137 +102,189 @@ export async function generateMetadata({
 
 export default async function SubjectPage({ params }: SubjectPageProps) {
   const { branch, semester, subject } = await params;
-  const subjectExists = getSubjectsBySemester(branch, semester).some(
+  const subjectMeta = getSubjectsBySemester(branch, semester).find(
     (item) => (item.contentSlug ?? item.code.toLowerCase()) === subject
   );
   if (
     !branches.some(
       (item) => item.status === "Available" && item.id === branch
     ) ||
-    !subjectExists
+    !subjectMeta
   ) {
     notFound();
   }
 
-  const syllabus = await getSyllabus(branch, semester, subject);
+  const [syllabus, pyqs] = await Promise.all([
+    getSyllabus(branch, semester, subject),
+    getPYQs(branch, semester, subject),
+  ]);
 
-  const pyqs = await getPYQs(branch, semester, subject);
+  const branchInfo = branches.find((item) => item.id === branch);
+  const branchDisplayName = branchInfo?.name ?? branch.toUpperCase();
+  const branchConfig = getBranchCurriculumConfig(branch, branchDisplayName);
+  const semesterLabel = formatSemesterLabel(semester);
 
-  const subjectTitle = syllabus?.subject?.title || subject.toUpperCase();
-  const hasSyllabus =
-    Array.isArray(syllabus?.modules) && syllabus.modules.length > 0;
+  const subjectTitle =
+    subjectMeta.name || syllabus?.subject?.title || subject.toUpperCase();
+  const subjectCode = subjectMeta.code;
+  const moduleCount = Array.isArray(syllabus?.modules)
+    ? syllabus.modules.length
+    : 0;
+  const hasSyllabus = moduleCount > 0;
+  const discipline = resolveDisciplineKind(subjectTitle, subjectCode);
 
-  const papers: {
-    exam: string;
-    month: string;
-    year: number;
+  const rawPapers: Array<{
+    exam?: string;
+    month?: string;
+    year?: number;
     questions?: unknown[];
-  }[] = pyqs?.papers || [];
+  }> = Array.isArray(pyqs?.papers) ? pyqs.papers : [];
+
+  const papers: ExamPaperItem[] = rawPapers
+    .filter((p) => p.month && typeof p.year === "number")
+    .map((p, index) => ({
+      id: `${p.exam ?? p.month}-${p.year}-${index}`,
+      exam: p.exam ?? `${p.month} ${p.year}`,
+      month: String(p.month),
+      year: Number(p.year),
+      slug: `/rgpv/${branch}/${semester}/${subject}/pyqs/${toPaperSlug(
+        String(p.month),
+        Number(p.year)
+      )}`,
+      questionCount: Array.isArray(p.questions) ? p.questions.length : 0,
+    }));
+
+  const syllabusHref = `/rgpv/${branch}/${semester}/${subject}/syllabus`;
+  const aiHref = `/rgpv/${branch}/${semester}/${subject}/ai`;
 
   return (
-    <main className="min-h-screen bg-background">
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute left-[-10%] top-[-10%] h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-[120px]" />
-
-          <div className="absolute right-[-10%] bottom-[-10%] h-[500px] w-[500px] rounded-full bg-indigo-500/10 blur-[120px]" />
+    <main className="landing-v9-root flex-1 bg-[var(--landing-background)] text-[var(--landing-text-primary)] font-[family-name:var(--font-geist-sans),ui-sans-serif,system-ui,sans-serif]">
+      <section className="route-page-enter relative overflow-x-clip">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        >
+          <div className="absolute right-[-8%] top-[-120px] h-[420px] w-[580px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(38,59,99,0.06)_0%,transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(18,40,74,0.34)_0%,transparent_68%)]" />
         </div>
 
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-          <div className="max-w-4xl">
-            <span className="inline-flex rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-sm font-medium text-blue-600 dark:text-blue-400">
-              Subject Dashboard
-            </span>
+        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 pt-6 pb-14 sm:px-8 sm:pt-8 sm:pb-16 lg:px-10 lg:pt-9 lg:pb-20">
+          <AcademicBreadcrumb
+            items={[
+              { label: "Home", href: "/", icon: "home" },
+              { label: "RGPV", href: "/rgpv", icon: "university" },
+              {
+                label: branchConfig.breadcrumbLabel,
+                href: `/rgpv/${branch}`,
+              },
+              {
+                label: semesterLabel,
+                href: `/rgpv/${branch}/${semester}`,
+              },
+              { label: subjectCode },
+            ]}
+          />
 
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-foreground md:text-6xl">
-              {subjectTitle}
-            </h1>
+          {/* Card-Free Integrated Subject Header */}
+          <header className="border-b border-[var(--landing-border)] pb-7 sm:pb-9">
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2 text-[12.5px]">
+                  <span className="font-[family-name:var(--font-geist-mono),monospace] font-medium text-[var(--landing-text-primary)]">
+                    {subjectCode}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="text-[var(--landing-text-muted)]"
+                  >
+                    ·
+                  </span>
+                  <span className="text-[var(--landing-text-secondary)]">
+                    {branchConfig.breadcrumbLabel} · {semesterLabel}
+                  </span>
+                  {subjectMeta.group && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="text-[var(--landing-text-muted)]"
+                      >
+                        ·
+                      </span>
+                      <span className="text-[var(--landing-text-muted)]">
+                        {subjectMeta.group}
+                      </span>
+                    </>
+                  )}
+                </div>
 
-            <p className="mt-4 text-lg text-muted-foreground">
-              {branch.toUpperCase()} · {formatSemesterLabel(semester)}
-            </p>
+                <h1 className="mt-2.5 text-[clamp(1.65rem,1.25rem+1.45vw,2.45rem)] font-[560] leading-[1.1] tracking-[-0.034em] text-[var(--landing-text-primary)]">
+                  {subjectTitle}
+                </h1>
 
-            <p className="mt-6 max-w-2xl text-muted-foreground">
-              Start with syllabus topics and prepare using mapped previous year
-              questions.
-            </p>
-          </div>
-        </div>
-      </section>
-      {/* Syllabus CTA */}
-      <section className="py-8">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="flex justify-center">
-            <Link
-              prefetch={false}
-              href={`/rgpv/${branch}/${semester}/${subject}/syllabus`}
-              className={cn(
-                "group inline-flex items-center gap-4 rounded-xl border border-border bg-card px-8 py-5 transition-[border-color,box-shadow] duration-300 ease-out hover:shadow-lg",
-                hasSyllabus
-                  ? "hover:border-blue-500/20"
-                  : "hover:border-red-500"
-              )}
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-500/10">
-                <BookOpen className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                <p className="mt-2.5 font-[family-name:var(--font-geist-mono),monospace] text-[12px] text-[var(--landing-text-muted)]">
+                  {hasSyllabus
+                    ? `${moduleCount} syllabus modules`
+                    : "Curriculum overview"}
+                  {" · "}
+                  {papers.length} examination{" "}
+                  {papers.length === 1 ? "paper" : "papers"}
+                </p>
+
+                {/* Primary & Secondary Outlined Actions */}
+                <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                  {hasSyllabus && (
+                    <Link
+                      prefetch={false}
+                      href={syllabusHref}
+                      className="group inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap rounded-[8px] bg-[#141519] px-3.5 py-2 text-[13px] font-medium text-[#FAFAFB] transition-all duration-150 hover:bg-[#263B63] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/45 dark:bg-[#F5F5F7] dark:text-[#050505] dark:hover:bg-white dark:focus-visible:ring-white/40 sm:px-4 sm:text-[13.5px]"
+                    >
+                      <BookOpen
+                        className="h-4 w-4 shrink-0"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      <span>Subject Syllabus</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 motion-safe:group-hover:translate-x-[2.5px]"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  )}
+
+                  <button
+                    type="button"
+                    disabled
+                    aria-disabled="true"
+                    title="Dedicated subject notes route is not available yet"
+                    className="inline-flex min-h-[42px] cursor-not-allowed items-center justify-center gap-2 whitespace-nowrap rounded-[8px] border border-[var(--landing-border)] bg-[var(--landing-surface)] px-3.5 py-2 text-[13px] font-medium text-[var(--landing-text-muted)] opacity-75 sm:px-4 sm:text-[13.5px]"
+                  >
+                    <NotebookText
+                      className="h-4 w-4 shrink-0"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span>Subject Notes</span>
+                  </button>
+                </div>
               </div>
 
-              <span className="text-lg font-semibold text-foreground">
-                Subject Syllabus
-              </span>
+              {/* Discipline Illustration */}
+              <div className="hidden w-[136px] shrink-0 sm:block md:w-[168px]">
+                <SubjectIllustration kind={discipline} id={subject} />
+              </div>
+            </div>
+          </header>
 
-              <ArrowRight className="h-6 w-6 text-blue-600" />
-            </Link>
-          </div>
+          {/* Year-Grouped Examination Library */}
+          <ExaminationLibrary
+            subjectCode={subjectCode}
+            syllabusHref={syllabusHref}
+            aiHref={aiHref}
+            hasSyllabus={hasSyllabus}
+            papers={papers}
+          />
         </div>
       </section>
-      {/* PYQs */}
-      {/* PYQ Section */}
-      <section className="py-16">
-        <div className="mx-auto max-w-5xl px-6">
-          <div className="mb-12 text-center">
-            <h2 className="text-4xl font-bold text-foreground">
-              Previous Year Question Papers
-            </h2>
-          </div>
-
-          {papers.length === 0 ? (
-            <div className="rounded-3xl border border-border bg-card p-10 text-center">
-              <p className="text-muted-foreground">
-                No previous year papers available.
-              </p>
-            </div>
-          ) : (
-            <div className="grid gap-5 md:grid-cols-2">
-              {papers.map((paper, index) => (
-                <Link
-                  key={`${paper.exam}-${index}`}
-                  prefetch={false}
-                  href={`/rgpv/${branch}/${semester}/${subject}/pyqs/${toPaperSlug(paper.month, paper.year)}`}
-                  className="group rounded-2xl border border-border bg-card px-6 py-5 transition hover:border-blue-500/30"
-                >
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10">
-                      <FileText className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-                    </div>
-
-                    <div>
-                      <h3 className="text-lg font-semibold text-foreground">
-                        RGPV {paper.month} - {paper.year}
-                      </h3>
-
-                      <p className="text-sm text-muted-foreground">
-                        {paper.questions?.length || 0} Questions
-                      </p>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>{" "}
     </main>
   );
 }

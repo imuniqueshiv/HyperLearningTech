@@ -29,8 +29,9 @@ export function Breadcrumbs() {
   const isWorkspaceFocusRoute = /^\/rgpv\/[^/]+\/[^/]+\/[^/]+\/ai$/.test(
     pathname
   );
+  const isRgpvAcademicRoute = /^\/rgpv\/[^/]+(?:\/[^/]+){0,2}$/.test(pathname);
 
-  if (isWorkspaceFocusRoute || pathNames.length <= 1) {
+  if (isWorkspaceFocusRoute || isRgpvAcademicRoute || pathNames.length <= 1) {
     return null;
   }
 

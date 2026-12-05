@@ -1,13 +1,18 @@
-import fs from "fs/promises";
-import Link from "next/link";
+import fs from "node:fs/promises";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getSubjectsBySemester, type Subject } from "@/lib/data/subjects";
-import { branches } from "@/lib/data/branches";
+import { AcademicBreadcrumb } from "@/components/university/academic-breadcrumb";
+import { getBranchCurriculumConfig } from "@/components/university/branch-curriculum-meta";
+import {
+  SubjectCollection,
+  type SubjectCollectionSection,
+} from "@/components/university/subject-collection";
+import { resolveDisciplineKind } from "@/components/university/subject-illustration";
+import { getPYQs } from "@/lib/content";
 import { getRgpvSubjectFile } from "@/lib/content/rgpv-paths";
-import { ArrowRight } from "lucide-react";
+import { branches } from "@/lib/data/branches";
+import { getSubjectsBySemester, type Subject } from "@/lib/data/subjects";
 import { buildPageMetadata, formatSemesterLabel } from "@/lib/seo/metadata";
-import { cn } from "@/lib/utils";
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -68,75 +73,53 @@ function subjectSegment(subject: Subject) {
   return subject.contentSlug ?? subject.code.toLowerCase();
 }
 
-async function subjectHasPyqs(
+async function checkResourceAvailability(
   branch: string,
   semester: string,
   subject: Subject
 ) {
-  try {
-    const filePath = getRgpvSubjectFile(
-      branch,
-      semester,
-      subjectSegment(subject),
-      "pyqs.json"
-    );
-    await fs.access(/* turbopackIgnore: true */ filePath);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function SubjectCard({
-  subject,
-  href,
-  hasPyqs,
-}: {
-  subject: Subject;
-  href: string;
-  hasPyqs: boolean;
-}) {
-  return (
-    <Link
-      prefetch={false}
-      href={href}
-      className={cn(
-        "group rounded-3xl border border-border bg-card p-7 transition-[border-color,box-shadow] duration-300 ease-out hover:shadow-lg",
-        hasPyqs ? "hover:border-blue-500/20" : "hover:border-red-500"
-      )}
-    >
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
-            {subject.code}
-          </p>
-
-          <h3 className="mt-2 text-xl font-bold text-foreground">
-            {subject.name}
-          </h3>
-        </div>
-
-        <ArrowRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-1" />
-      </div>
-
-      <div className="mt-8 flex flex-wrap gap-2">
-        <span className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
-          Syllabus
-        </span>
-
-        <span className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
-          PYQs
-        </span>
-
-        <span className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
-          Hyper AI
-        </span>
-      </div>
-    </Link>
+  const segment = subjectSegment(subject);
+  const syllabusPath = getRgpvSubjectFile(
+    branch,
+    semester,
+    segment,
+    "syllabus.json"
   );
+
+  const [hasSyllabus, pyqs] = await Promise.all([
+    fs
+      .access(/* turbopackIgnore: true */ syllabusPath)
+      .then(() => true)
+      .catch(() => false),
+    getPYQs(branch, semester, segment),
+  ]);
+
+  const hasPyqs = Array.isArray(pyqs?.papers) && pyqs.papers.length > 0;
+  return { hasSyllabus, hasPyqs };
 }
 
-function buildSubjectSections(subjects: Subject[]) {
+function buildSubjectSections(
+  branch: string,
+  semester: string,
+  subjects: Subject[],
+  availabilityById: Map<string, { hasSyllabus: boolean; hasPyqs: boolean }>
+): SubjectCollectionSection[] {
+  const toItem = (subject: Subject) => {
+    const flags = availabilityById.get(subject.id) ?? {
+      hasSyllabus: false,
+      hasPyqs: false,
+    };
+    return {
+      id: subject.id,
+      code: subject.code,
+      name: subject.name,
+      href: `/rgpv/${branch}/${semester}/${subjectSegment(subject)}`,
+      discipline: resolveDisciplineKind(subject.name, subject.code),
+      hasSyllabus: flags.hasSyllabus,
+      hasPyqs: flags.hasPyqs,
+    };
+  };
+
   const core = subjects.filter((subject) => !subject.group);
   const groupNames: string[] = [];
 
@@ -146,19 +129,14 @@ function buildSubjectSections(subjects: Subject[]) {
     }
   }
 
-  const sections: {
-    key: string;
-    title: string;
-    description: string;
-    subjects: Subject[];
-  }[] = [];
+  const sections: SubjectCollectionSection[] = [];
 
   if (core.length > 0) {
     sections.push({
       key: "core",
       title: "Core Subjects",
       description: "Compulsory subjects for this semester.",
-      subjects: core,
+      subjects: core.map(toItem),
     });
   }
 
@@ -174,7 +152,7 @@ function buildSubjectSections(subjects: Subject[]) {
       description: groupCode
         ? `Choose one subject from ${groupCode}. The other options are alternatives, not additional compulsory subjects.`
         : "Choose one subject from this group. The other options are alternatives, not additional compulsory subjects.",
-      subjects: groupSubjects,
+      subjects: groupSubjects.map(toItem),
     });
   }
 
@@ -183,105 +161,67 @@ function buildSubjectSections(subjects: Subject[]) {
 
 export default async function SemesterPage({ params }: SemesterPageProps) {
   const { branch, semester } = await params;
+  const subjects = getSubjectsBySemester(branch, semester);
   if (
     !branches.some(
       (item) => item.status === "Available" && item.id === branch
     ) ||
-    getSubjectsBySemester(branch, semester).length === 0
+    subjects.length === 0
   ) {
     notFound();
   }
 
-  const subjects = getSubjectsBySemester(branch, semester);
-  const pyqsFlags = await Promise.all(
+  const branchInfo = branches.find((item) => item.id === branch);
+  const branchDisplayName = branchInfo?.name ?? branch.toUpperCase();
+  const branchConfig = getBranchCurriculumConfig(branch, branchDisplayName);
+  const semesterLabel = formatSemesterLabel(semester);
+
+  const availabilityEntries = await Promise.all(
     subjects.map(
       async (subject) =>
-        [subject.id, await subjectHasPyqs(branch, semester, subject)] as const
+        [
+          subject.id,
+          await checkResourceAvailability(branch, semester, subject),
+        ] as const
     )
   );
-  const hasPyqsById = new Map(pyqsFlags);
+  const availabilityById = new Map(availabilityEntries);
+  const sections = buildSubjectSections(
+    branch,
+    semester,
+    subjects,
+    availabilityById
+  );
 
   return (
-    <main className="min-h-screen bg-background">
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute left-[-10%] top-[-10%] h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-[120px]" />
-          <div className="absolute right-[-10%] bottom-[-10%] h-[500px] w-[500px] rounded-full bg-indigo-500/10 blur-[120px]" />
+    <main className="landing-v9-root flex-1 bg-[var(--landing-background)] text-[var(--landing-text-primary)] font-[family-name:var(--font-geist-sans),ui-sans-serif,system-ui,sans-serif]">
+      <section className="route-page-enter relative overflow-x-clip">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        >
+          <div className="absolute right-[-8%] top-[-120px] h-[420px] w-[580px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(38,59,99,0.06)_0%,transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(18,40,74,0.34)_0%,transparent_68%)]" />
         </div>
 
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-          <div className="max-w-4xl">
-            <span className="inline-flex rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-sm font-medium text-blue-600 dark:text-blue-400">
-              RGPV Learning Hub
-            </span>
+        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 pt-6 pb-14 sm:px-8 sm:pt-8 sm:pb-16 lg:px-10 lg:pt-9 lg:pb-20">
+          <AcademicBreadcrumb
+            items={[
+              { label: "Home", href: "/", icon: "home" },
+              { label: "RGPV", href: "/rgpv", icon: "university" },
+              {
+                label: branchConfig.breadcrumbLabel,
+                href: `/rgpv/${branch}`,
+              },
+              { label: semesterLabel },
+            ]}
+          />
 
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-foreground md:text-6xl">
-              {branch.toUpperCase()} · {formatSemesterLabel(semester)}
-            </h1>
-
-            <p className="mt-4 text-lg text-muted-foreground">
-              RGPV subjects for{" "}
-              <span className="font-semibold uppercase text-foreground">
-                {branch}
-              </span>
-            </p>
-
-            <p className="mt-6 max-w-2xl text-muted-foreground">
-              Access syllabus, previous year questions, AI notes, and Hyper AI
-              assistance for every subject.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Subjects */}
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mb-12">
-            <h2 className="text-3xl font-bold text-foreground">Subjects</h2>
-
-            <p className="mt-3 text-muted-foreground">
-              Select a subject to access syllabus, PYQs, AI notes, and learning
-              resources.
-            </p>
-          </div>
-
-          {subjects.some((subject) => subject.group) ? (
-            <div className="space-y-14">
-              {buildSubjectSections(subjects).map((section) => (
-                <div key={section.key}>
-                  <h3 className="text-2xl font-bold text-foreground">
-                    {section.title}
-                  </h3>
-                  <p className="mt-2 max-w-3xl text-muted-foreground">
-                    {section.description}
-                  </p>
-                  <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                    {section.subjects.map((subject) => (
-                      <SubjectCard
-                        key={subject.id}
-                        subject={subject}
-                        href={`/rgpv/${branch}/${semester}/${subjectSegment(subject)}`}
-                        hasPyqs={hasPyqsById.get(subject.id) ?? false}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {subjects.map((subject) => (
-                <SubjectCard
-                  key={subject.id}
-                  subject={subject}
-                  href={`/rgpv/${branch}/${semester}/${subjectSegment(subject)}`}
-                  hasPyqs={hasPyqsById.get(subject.id) ?? false}
-                />
-              ))}
-            </div>
-          )}
+          <SubjectCollection
+            branchCode={branch.toUpperCase()}
+            branchDisplayName={branchDisplayName}
+            semesterLabel={semesterLabel}
+            sections={sections}
+          />
         </div>
       </section>
     </main>

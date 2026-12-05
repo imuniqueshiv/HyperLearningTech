@@ -189,10 +189,10 @@ const AUTH_ROUTES = ["/sign-in", "/sign-up"];
 
 function FullFooter() {
   const linkClass =
-    "inline-flex min-h-[28px] items-center rounded-sm text-[13.5px] font-normal leading-[1.35] text-[#525864] dark:text-[#A1A1AA] transition-colors duration-150 hover:text-[#17181C] dark:hover:text-[#F1F1F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/45 dark:focus-visible:ring-white/40";
+    "inline-flex min-h-[28px] items-center rounded-sm text-[13.5px] font-normal leading-[1.35] text-[#525864] dark:text-[#B7BCC6] transition-colors duration-150 hover:text-[#17181C] dark:hover:text-[#F5F7FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/45 dark:focus-visible:ring-white/40";
 
   return (
-    <footer className="relative border-t border-[#E0E2E7] dark:border-[#25272B] bg-[#FAFAFB] dark:bg-[#090A0B] overflow-x-clip font-[family-name:var(--font-geist-sans),ui-sans-serif,system-ui,sans-serif]">
+    <footer className="relative border-t border-[#E0E2E7] dark:border-[#2B3038] bg-[#FAFAFB] dark:bg-[#050607] overflow-x-clip font-[family-name:var(--font-geist-sans),ui-sans-serif,system-ui,sans-serif]">
       <div className="mx-auto max-w-[1280px] px-5 pt-14 pb-6 sm:px-8 lg:px-10 lg:pt-16">
         {/* Top Multi-Column Layout */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
@@ -219,32 +219,32 @@ function FullFooter() {
                 />
               </div>
               <div>
-                <p className="text-[17px] font-semibold leading-tight tracking-[-0.02em] text-[#17181C] dark:text-[#F1F1F3]">
+                <p className="text-[17px] font-semibold leading-tight tracking-[-0.02em] text-[#17181C] dark:text-[#F5F7FA]">
                   Hyper Learning Tech
                 </p>
-                <p className="mt-0.5 text-[11.5px] font-medium text-[#68717E] dark:text-[#858892]">
+                <p className="mt-0.5 text-[11.5px] font-medium text-[#68717E] dark:text-[#8F96A3]">
                   AI-Powered Learning Platform
                 </p>
               </div>
             </Link>
 
-            <p className="mt-4 max-w-[28ch] text-[13.5px] leading-[1.6] text-[#525864] dark:text-[#A1A1AA]">
+            <p className="mt-4 max-w-[28ch] text-[13.5px] leading-[1.6] text-[#525864] dark:text-[#B7BCC6]">
               Designed to progress, upskill, and grow.
             </p>
 
             {/* Get in Touch */}
             <div className="mt-7">
-              <h3 className="text-[12px] font-medium tracking-[-0.01em] text-[#17181C] dark:text-[#F1F1F3]">
+              <h3 className="text-[12px] font-medium tracking-[-0.01em] text-[#17181C] dark:text-[#F5F7FA]">
                 Get in Touch
               </h3>
               <ul className="mt-2.5 space-y-2">
                 <li>
                   <a
                     href="mailto:admin@hyperlearningtech.in"
-                    className="group inline-flex items-center gap-2 rounded-sm text-[13px] text-[#525864] dark:text-[#A1A1AA] break-all transition-colors duration-150 hover:text-[#17181C] dark:hover:text-[#F1F1F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/45 dark:focus-visible:ring-white/40"
+                    className="group inline-flex items-center gap-2 rounded-sm text-[13px] text-[#525864] dark:text-[#B7BCC6] break-all transition-colors duration-150 hover:text-[#17181C] dark:hover:text-[#F5F7FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/45 dark:focus-visible:ring-white/40"
                   >
                     <Mail
-                      className="h-3.5 w-3.5 shrink-0 text-[#68717E] dark:text-[#858892] transition-colors duration-150 group-hover:text-[#17181C] dark:group-hover:text-[#F1F1F3]"
+                      className="h-3.5 w-3.5 shrink-0 text-[#68717E] dark:text-[#8F96A3] transition-colors duration-150 group-hover:text-[#17181C] dark:group-hover:text-[#F5F7FA]"
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />
@@ -254,10 +254,10 @@ function FullFooter() {
                 <li>
                   <a
                     href="mailto:hyperlearningtech@gmail.com"
-                    className="group inline-flex items-center gap-2 rounded-sm text-[13px] text-[#525864] dark:text-[#A1A1AA] break-all transition-colors duration-150 hover:text-[#17181C] dark:hover:text-[#F1F1F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/45 dark:focus-visible:ring-white/40"
+                    className="group inline-flex items-center gap-2 rounded-sm text-[13px] text-[#525864] dark:text-[#B7BCC6] break-all transition-colors duration-150 hover:text-[#17181C] dark:hover:text-[#F5F7FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/45 dark:focus-visible:ring-white/40"
                   >
                     <Mail
-                      className="h-3.5 w-3.5 shrink-0 text-[#68717E] dark:text-[#858892] transition-colors duration-150 group-hover:text-[#17181C] dark:group-hover:text-[#F1F1F3]"
+                      className="h-3.5 w-3.5 shrink-0 text-[#68717E] dark:text-[#8F96A3] transition-colors duration-150 group-hover:text-[#17181C] dark:group-hover:text-[#F5F7FA]"
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />
@@ -277,7 +277,7 @@ function FullFooter() {
                   rel="noopener noreferrer"
                   aria-label={social.name}
                   title={social.name}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#68717E] dark:text-[#858892] transition-colors duration-150 hover:bg-[#F1F2F5] hover:text-[#17181C] dark:hover:bg-[#15171B] dark:hover:text-[#F1F1F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/45 dark:focus-visible:ring-white/40"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#68717E] dark:text-[#8F96A3] transition-colors duration-150 hover:bg-[#F1F2F5] hover:text-[#17181C] dark:hover:bg-[#15181E] dark:hover:text-[#F5F7FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/45 dark:focus-visible:ring-white/40"
                 >
                   <social.icon className="h-[17px] w-[17px]" />
                 </a>
@@ -292,7 +292,7 @@ function FullFooter() {
           >
             {footerColumns.map((column) => (
               <div key={column.title}>
-                <h3 className="text-[12.5px] font-medium tracking-[-0.01em] text-[#17181C] dark:text-[#F1F1F3]">
+                <h3 className="text-[12.5px] font-medium tracking-[-0.01em] text-[#17181C] dark:text-[#F5F7FA]">
                   {column.title}
                 </h3>
                 <ul className="mt-3.5 space-y-2">
@@ -327,14 +327,14 @@ function FullFooter() {
         </div>
 
         {/* Bottom Copyright & Disclaimer */}
-        <div className="mt-12 border-t border-[#E0E2E7] dark:border-[#25272B] pt-6">
+        <div className="mt-12 border-t border-[#E0E2E7] dark:border-[#2B3038] pt-6">
           <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between md:gap-6">
-            <p className="text-[12px] text-[#68717E] dark:text-[#858892] shrink-0">
+            <p className="text-[12px] text-[#68717E] dark:text-[#8F96A3] shrink-0">
               © {new Date().getFullYear()} Hyper Learning Tech. All rights
               reserved.
             </p>
-            <p className="text-[12px] leading-[1.6] text-[#68717E] dark:text-[#858892] md:text-right">
-              <span className="font-medium text-[#525864] dark:text-[#A1A1AA]">
+            <p className="text-[12px] leading-[1.6] text-[#68717E] dark:text-[#8F96A3] md:text-right">
+              <span className="font-medium text-[#525864] dark:text-[#B7BCC6]">
                 Disclaimer:
               </span>{" "}
               Some content may contain errors. Please cross-check and share
@@ -364,9 +364,15 @@ export default function Footer() {
     return null;
   }
 
-  if (pathname === "/") {
+  if (pathname === "/" || pathname === "/about" || pathname === "/contact") {
     return <FullFooter />;
   }
 
-  return <ConciseFooter />;
+  const isRgpvRoute = pathname === "/rgpv" || pathname.startsWith("/rgpv/");
+
+  if (/^\/rgpv\/[^/]+(?:\/[^/]+){0,2}$/.test(pathname)) {
+    return <ConciseFooter neutralSurface isRgpvRoute={isRgpvRoute} />;
+  }
+
+  return <ConciseFooter isRgpvRoute={isRgpvRoute} />;
 }

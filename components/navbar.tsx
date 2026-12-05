@@ -38,7 +38,7 @@ const navLinks = [
   },
   {
     label: "Contact",
-    href: "/#Contact",
+    href: "/contact",
     icon: Mail,
   },
 ];
@@ -56,7 +56,12 @@ export default function Navbar() {
   const isWorkspaceFocusRoute = /^\/rgpv\/[^/]+\/[^/]+\/[^/]+\/ai$/.test(
     pathname
   );
-  const isHomepage = pathname === "/";
+  const isRgpvAcademicRoute = /^\/rgpv\/[^/]+(?:\/[^/]+){0,2}$/.test(pathname);
+  const isLandingChrome =
+    pathname === "/" ||
+    pathname === "/about" ||
+    pathname === "/contact" ||
+    isRgpvAcademicRoute;
   const [activeSection, setActiveSection] = useState<string>("/#Home");
   const isClickScrolling = useRef(false);
 
@@ -241,10 +246,10 @@ export default function Navbar() {
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-200 ${
-        isHomepage
+        isLandingChrome
           ? scrolled
-            ? "border-[#D7DAE2] bg-[#FFFFFF] dark:border-[#27292F] dark:bg-[#0C0D0F]"
-            : "border-[#E0E2E7] bg-[#FAFAFB] dark:border-[#1E2025] dark:bg-[#0C0D0F]"
+            ? "border-[#D7DAE2] bg-[#FFFFFF] dark:border-[#2B3038] dark:bg-[#050607]/95 dark:backdrop-blur-md"
+            : "border-[#E0E2E7] bg-[#FAFAFB] dark:border-[#1B1F26] dark:bg-[#050607]/95 dark:backdrop-blur-md"
           : `border-black/10 dark:border-white/10 transition-all duration-500 ${
               scrolled
                 ? "bg-[#0D33A6]/85 dark:bg-[#0D33A6]/75 shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-xl supports-[backdrop-filter]:bg-[#0D33A6]/70 dark:supports-[backdrop-filter]:bg-[#0D33A6]/50"
@@ -253,7 +258,7 @@ export default function Navbar() {
       }`}
     >
       {/* glow background container (non-homepage routes) */}
-      {!isHomepage && (
+      {!isLandingChrome && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -top-20 left-[55%] h-72 w-72 rounded-full bg-blue-500/30 blur-[60px]" />
         </div>
@@ -290,8 +295,8 @@ export default function Navbar() {
               <div className="flex flex-col justify-center">
                 <span
                   className={`block whitespace-nowrap text-base font-extrabold tracking-tighter lg:text-[20px] ${
-                    isHomepage
-                      ? "text-[#17181C] dark:text-[#F1F1F3]"
+                    isLandingChrome
+                      ? "text-[#17181C] dark:text-[#F5F7FA]"
                       : "text-[#F4F5F7]"
                   }`}
                 >
@@ -299,8 +304,8 @@ export default function Navbar() {
                 </span>
                 <p
                   className={`mt-0.5 hidden whitespace-nowrap text-[11px] font-medium lg:block lg:text-xs ${
-                    isHomepage
-                      ? "text-[#68717E] dark:text-[#858892]"
+                    isLandingChrome
+                      ? "text-[#68717E] dark:text-[#8F96A3]"
                       : "text-[#94A3B8]"
                   }`}
                 >
@@ -313,7 +318,7 @@ export default function Navbar() {
             <div className="relative hidden max-w-[200px] flex-1 items-center md:flex lg:max-w-sm xl:max-w-md">
               <Search
                 className={`absolute left-3.5 h-[18px] w-[18px] ${
-                  isHomepage
+                  isLandingChrome
                     ? "text-[#68717E] dark:text-[#858892]"
                     : "text-white/50"
                 }`}
@@ -325,8 +330,8 @@ export default function Navbar() {
                 onChange={handleSearchChange}
                 onKeyDown={handleSearchKeyDown}
                 className={`w-full rounded-full border py-2 pl-10 pr-4 text-[14px] outline-none transition-colors duration-200 ${
-                  isHomepage
-                    ? "border-[#E0E2E7] bg-white text-[#17181C] placeholder-[#68717E] focus:border-[#263B63]/45 focus:ring-1 focus:ring-[#263B63]/20 dark:border-[#27292F] dark:bg-[#101114] dark:text-[#F1F1F3] dark:placeholder-[#858892] dark:focus:border-[#3E424D] dark:focus:ring-white/15"
+                  isLandingChrome
+                    ? "border-[#E0E2E7] bg-white text-[#17181C] placeholder-[#68717E] focus:border-[#263B63]/45 focus:ring-1 focus:ring-[#263B63]/20 dark:border-[#2B3038] dark:bg-[#101217] dark:text-[#F5F7FA] dark:placeholder-[#8F96A3] dark:focus:border-[#383E48] dark:focus:ring-white/15"
                     : "border-white/10 bg-black/20 text-white placeholder-white/50 focus:border-white/30 focus:bg-black/40 focus:ring-1 focus:ring-white/30"
                 }`}
               />
@@ -339,7 +344,7 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
                     className={`absolute top-full left-0 mt-2 w-full overflow-hidden rounded-xl border shadow-xl z-[60] ${
-                      isHomepage
+                      isLandingChrome
                         ? "border-[#E0E2E7] bg-white dark:border-[#27292F] dark:bg-[#101114]"
                         : "border-black/10 bg-white dark:border-white/10 dark:bg-[#0B1528]"
                     }`}
@@ -406,7 +411,8 @@ export default function Navbar() {
                     link.href.startsWith("/#") &&
                     activeSection === link.href) ||
                   (pathname === link.href && !link.href.startsWith("/#")) ||
-                  (pathname === "/about" && link.label === "About");
+                  (pathname === "/about" && link.label === "About") ||
+                  (pathname === "/contact" && link.label === "Contact");
 
                 const Icon = link.icon;
 
@@ -423,10 +429,10 @@ export default function Navbar() {
                           ? "h-[19px] w-[19px]"
                           : "h-[22px] w-[22px]"
                       } ${
-                        isHomepage
+                        isLandingChrome
                           ? isActive
-                            ? "text-[#17181C] dark:text-[#F1F1F3]"
-                            : "text-[#525864] group-hover:text-[#17181C] dark:text-[#A1A1AA] dark:group-hover:text-[#F1F1F3]"
+                            ? "text-[#17181C] dark:text-[#F5F7FA]"
+                            : "text-[#525864] group-hover:text-[#17181C] dark:text-[#B7BCC6] dark:group-hover:text-[#F5F7FA]"
                           : isActive
                             ? "text-white"
                             : "text-white/75 group-hover:scale-110 group-hover:text-white"
@@ -435,10 +441,10 @@ export default function Navbar() {
                     />
                     <span
                       className={`text-[12px] font-semibold tracking-wide transition-colors duration-300 ${
-                        isHomepage
+                        isLandingChrome
                           ? isActive
-                            ? "text-[#17181C] dark:text-[#F1F1F3]"
-                            : "text-[#525864] group-hover:text-[#17181C] dark:text-[#A1A1AA] dark:group-hover:text-[#F1F1F3]"
+                            ? "text-[#17181C] dark:text-[#F5F7FA]"
+                            : "text-[#525864] group-hover:text-[#17181C] dark:text-[#B7BCC6] dark:group-hover:text-[#F5F7FA]"
                           : isActive
                             ? "text-white"
                             : "text-white/80 group-hover:text-white"
@@ -452,8 +458,8 @@ export default function Navbar() {
                       <motion.div
                         layoutId="activeMinimalLine"
                         className={`absolute -bottom-[12px] h-[2.5px] w-full rounded-t-full ${
-                          isHomepage
-                            ? "bg-[#17181C] dark:bg-[#F1F1F3]"
+                          isLandingChrome
+                            ? "bg-[#17181C] dark:bg-[#F5F7FA]"
                             : "bg-white shadow-[0_-1px_2px_rgba(255,255,255,0.1)]"
                         }`}
                         transition={{
@@ -478,8 +484,8 @@ export default function Navbar() {
                 }
                 aria-label="Toggle theme"
                 className={
-                  isHomepage
-                    ? "flex h-[36px] w-[36px] items-center justify-center overflow-hidden rounded-lg border border-[#E0E2E7] bg-white transition-colors duration-200 hover:border-[#C8CDD6] hover:bg-[#F1F2F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:border-[#27292F] dark:bg-[#101114] dark:hover:border-[#383C46] dark:hover:bg-[#15171B] dark:focus-visible:ring-white/40"
+                  isLandingChrome
+                    ? "flex h-[36px] w-[36px] items-center justify-center overflow-hidden rounded-lg border border-[#E0E2E7] bg-white transition-colors duration-200 hover:border-[#C8CDD6] hover:bg-[#F1F2F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:border-[#2B3038] dark:bg-[#101217] dark:hover:border-[#383E48] dark:hover:bg-[#15181E] dark:focus-visible:ring-white/40"
                     : "flex h-[36px] w-[36px] items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-black/[0.02] shadow-[inset_0_1px_3px_rgba(0,0,0,0.06)] transition-all hover:border-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:border-white/15 dark:bg-black/20 dark:shadow-[inset_0_2px_6px_rgba(0,0,0,0.3)] dark:hover:border-white/25 dark:focus-visible:ring-white/50"
                 }
               >
@@ -500,8 +506,8 @@ export default function Navbar() {
             <Link
               href="/sign-in"
               className={
-                isHomepage
-                  ? "flex h-[36px] items-center justify-center rounded-lg border border-[#E0E2E7] bg-white px-5 text-[13.5px] font-medium text-[#17181C] transition-colors duration-200 hover:border-[#C8CDD6] hover:bg-[#F1F2F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:border-[#27292F] dark:bg-[#15171B] dark:text-[#F1F1F3] dark:hover:border-[#383C46] dark:hover:bg-[#1C1F25] dark:focus-visible:ring-white/40"
+                isLandingChrome
+                  ? "flex h-[36px] items-center justify-center rounded-lg border border-[#E0E2E7] bg-white px-5 text-[13.5px] font-medium text-[#17181C] transition-colors duration-200 hover:border-[#C8CDD6] hover:bg-[#F1F2F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:border-[#383E48] dark:bg-[#15181E] dark:text-[#F5F7FA] dark:hover:border-[#4A5260] dark:hover:bg-[#1B1F26] dark:focus-visible:ring-white/40"
                   : "flex h-[36px] items-center justify-center rounded-[18px] border border-black/10 bg-gradient-to-b from-black/[0.01] to-black/[0.05] px-6 text-[14px] font-semibold text-white shadow-[inset_0_1px_0px_rgba(255,255,255,0.6),0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-md transition-all duration-300 hover:-translate-y-[0.5px] hover:border-black/20 hover:shadow-[inset_0_1px_0px_rgba(255,255,255,0.8),0_2px_6px_rgba(0,0,0,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:border-white/10 dark:from-white/[0.08] dark:to-white/[0.01] dark:shadow-[inset_0_1px_0px_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.2)] dark:hover:border-white/20 dark:hover:shadow-[inset_0_1px_0px_rgba(255,255,255,0.15),0_2px_8px_rgba(0,0,0,0.3)] dark:focus-visible:ring-white/50"
               }
             >
@@ -519,7 +525,7 @@ export default function Navbar() {
               }}
               aria-label="Toggle mobile search"
               className={`rounded-xl p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 ${
-                isHomepage
+                isLandingChrome
                   ? "text-[#17181C] hover:bg-black/5 focus-visible:ring-[#263B63]/40 dark:text-[#F1F1F3] dark:hover:bg-white/10 dark:focus-visible:ring-white/40"
                   : "text-white hover:bg-white/10 focus-visible:ring-[#1D4ED8]/50 dark:focus-visible:ring-white/50"
               }`}
@@ -537,7 +543,7 @@ export default function Navbar() {
               aria-controls="mobile-menu"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               className={`rounded-xl p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 ${
-                isHomepage
+                isLandingChrome
                   ? "text-[#17181C] hover:bg-black/5 focus-visible:ring-[#263B63]/40 dark:text-[#F1F1F3] dark:hover:bg-white/10 dark:focus-visible:ring-white/40"
                   : "text-white hover:bg-white/10 focus-visible:ring-[#1D4ED8]/50 dark:focus-visible:ring-white/50"
               }`}
@@ -561,7 +567,7 @@ export default function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
             className={`overflow-hidden border-t md:hidden ${
-              isHomepage
+              isLandingChrome
                 ? "border-[#E0E2E7] bg-[#FAFAFB] dark:border-[#27292F] dark:bg-[#0C0D0F]"
                 : "border-border/50 bg-background/95 backdrop-blur-xl dark:border-[#292C34] dark:bg-[#091A40]/95"
             }`}
@@ -576,7 +582,7 @@ export default function Navbar() {
                   onChange={handleSearchChange}
                   onKeyDown={handleSearchKeyDown}
                   className={
-                    isHomepage
+                    isLandingChrome
                       ? "w-full rounded-full border border-[#E0E2E7] bg-white py-2.5 pl-10 pr-4 text-[14px] text-[#17181C] placeholder-[#68717E] outline-none transition-colors focus:border-[#263B63]/45 focus:ring-1 focus:ring-[#263B63]/20 dark:border-[#27292F] dark:bg-[#101114] dark:text-[#F1F1F3] dark:placeholder-[#858892] dark:focus:border-[#3E424D]"
                       : "w-full rounded-full border border-black/10 bg-black/5 py-2.5 pl-10 pr-4 text-[14px] text-foreground placeholder-muted-foreground/70 outline-none transition-all focus:border-blue-500/50 focus:bg-background focus:ring-1 focus:ring-blue-500/50 dark:border-white/10 dark:bg-black/20 dark:text-white dark:placeholder-white/50 dark:focus:border-white/30 dark:focus:bg-black/40"
                   }
@@ -591,7 +597,7 @@ export default function Navbar() {
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
                       className={`mt-3 w-full overflow-hidden rounded-xl border shadow-xl ${
-                        isHomepage
+                        isLandingChrome
                           ? "border-[#E0E2E7] bg-white dark:border-[#27292F] dark:bg-[#101114]"
                           : "border-black/10 bg-white dark:border-white/10 dark:bg-[#0B1528]"
                       }`}
@@ -665,8 +671,8 @@ export default function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
             className={`overflow-hidden border-t md:hidden ${
-              isHomepage
-                ? "border-[#E0E2E7] bg-[#FAFAFB] dark:border-[#27292F] dark:bg-[#0C0D0F]"
+              isLandingChrome
+                ? "border-[#E0E2E7] bg-[#FAFAFB] dark:border-[#2B3038] dark:bg-[#08090B]"
                 : "border-black/10 bg-white/95 backdrop-blur-xl dark:border-[#292C34] dark:bg-[#091A40]/95"
             }`}
           >
@@ -677,7 +683,8 @@ export default function Navbar() {
                     link.href.startsWith("/#") &&
                     activeSection === link.href) ||
                   (pathname === link.href && !link.href.startsWith("/#")) ||
-                  (pathname === "/about" && link.label === "About");
+                  (pathname === "/about" && link.label === "About") ||
+                  (pathname === "/contact" && link.label === "Contact");
 
                 return (
                   <Link
@@ -688,7 +695,7 @@ export default function Navbar() {
                       setIsOpen(false);
                     }}
                     className={`block rounded-lg px-4 py-3 text-[15px] font-medium tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 ${
-                      isHomepage
+                      isLandingChrome
                         ? isActive
                           ? "bg-[#F1F2F5] text-[#17181C] dark:bg-[#15171B] dark:text-[#F1F1F3]"
                           : "text-[#525864] hover:bg-[#F1F2F5]/70 hover:text-[#17181C] focus-visible:ring-[#263B63]/40 dark:text-[#A1A1AA] dark:hover:bg-[#15171B] dark:hover:text-[#F1F1F3] dark:focus-visible:ring-white/40"
@@ -704,7 +711,7 @@ export default function Navbar() {
 
               <div
                 className={`mt-6 flex flex-col gap-3 border-t pt-6 ${
-                  isHomepage
+                  isLandingChrome
                     ? "border-[#E0E2E7] dark:border-[#27292F]"
                     : "border-black/10 dark:border-white/10"
                 }`}
@@ -715,7 +722,7 @@ export default function Navbar() {
                   }
                   aria-label="Toggle theme"
                   className={`flex w-full items-center justify-between rounded-lg p-3 text-base font-medium transition-colors ${
-                    isHomepage
+                    isLandingChrome
                       ? "text-[#17181C] hover:bg-[#F1F2F5] dark:text-[#F1F1F3] dark:hover:bg-[#15171B]"
                       : "text-slate-900 hover:bg-slate-50 dark:text-white/90 dark:hover:bg-white/10"
                   }`}
@@ -724,7 +731,7 @@ export default function Navbar() {
                   {mounted && (
                     <div
                       className={`flex h-[34px] w-[68px] items-center overflow-hidden rounded-lg border bg-transparent ${
-                        isHomepage
+                        isLandingChrome
                           ? "border-[#E0E2E7] dark:border-[#27292F]"
                           : "border-black/10 dark:border-white/25"
                       }`}
@@ -753,7 +760,7 @@ export default function Navbar() {
                   href="/sign-in"
                   onClick={() => setIsOpen(false)}
                   className={
-                    isHomepage
+                    isLandingChrome
                       ? "w-full rounded-lg border border-[#E0E2E7] bg-white px-4 py-3 text-center text-[15px] font-medium text-[#17181C] transition-colors duration-200 hover:bg-[#F1F2F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:border-[#27292F] dark:bg-[#15171B] dark:text-[#F1F1F3] dark:hover:bg-[#1C1F25] dark:focus-visible:ring-white/40"
                       : "w-full rounded-xl border border-black/15 px-4 py-3 text-center text-[15px] font-semibold text-slate-900 transition-all duration-200 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:border-white/25 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/50"
                   }
@@ -765,7 +772,7 @@ export default function Navbar() {
                   href="/rgpv"
                   onClick={() => setIsOpen(false)}
                   className={
-                    isHomepage
+                    isLandingChrome
                       ? "w-full rounded-lg bg-[#17181C] px-4 py-3 text-center text-[15px] font-medium text-[#FAFAFB] transition-colors duration-200 hover:bg-[#263B63] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:bg-[#F1F1F3] dark:text-[#08090A] dark:hover:bg-white dark:focus-visible:ring-white/40"
                       : "w-full rounded-xl bg-[#1D4ED8] px-4 py-3 text-center text-[15px] font-semibold text-white shadow-sm transition-all duration-250 hover:bg-[#1E40AF] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/50 dark:bg-white dark:text-[#0B1528] dark:hover:bg-[#F4F5F7] dark:focus-visible:ring-white/50"
                   }
