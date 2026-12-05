@@ -50,7 +50,7 @@ export default async function BranchPage({ params }: BranchPageProps) {
   }
 
   return (
-    <main className="bg-background">
+    <main className="landing-v9-root flex-1 bg-[var(--landing-background)] text-[var(--landing-text-primary)]">
       <SemesterOverview branch={branch} />
     </main>
   );

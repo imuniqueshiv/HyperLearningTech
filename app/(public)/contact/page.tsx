@@ -11,7 +11,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function ContactPage() {
   return (
-    <main>
+    <main className="landing-v9-root bg-[var(--landing-background)] text-[var(--landing-text-primary)]">
       <ContactSection />
     </main>
   );

@@ -159,7 +159,7 @@ export default function Testimonials() {
               <button
                 type="button"
                 onClick={() => setIsPaused((prev) => !prev)}
-                className="hidden h-[38px] w-[38px] items-center justify-center rounded-[10px] border border-[var(--landing-border)] bg-[var(--landing-surface)] text-[var(--landing-text-secondary)] transition-colors duration-200 hover:border-[#C8CDD6] hover:bg-[var(--landing-surface-subtle)] hover:text-[var(--landing-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:hover:border-[#383C46] dark:focus-visible:ring-white/40 md:inline-flex"
+                className="hidden h-[38px] w-[38px] items-center justify-center rounded-[10px] border border-[var(--landing-border)] bg-[var(--landing-surface)] text-[var(--landing-text-secondary)] transition-colors duration-200 hover:border-[#C8CDD6] hover:bg-[var(--landing-surface-elevated)] hover:text-[var(--landing-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:hover:border-[#383E48] dark:focus-visible:ring-white/40 md:inline-flex"
                 aria-label={
                   isPaused ? "Play testimonials" : "Pause testimonials"
                 }
@@ -279,7 +279,7 @@ export default function Testimonials() {
                 (testimonial, index) => (
                   <article
                     key={`${testimonial.name}-${index}`}
-                    className="flex w-[310px] shrink-0 flex-col justify-between rounded-[12px] border border-[var(--landing-border)] bg-[var(--landing-surface)] p-5 text-left transition-colors duration-200 hover:border-[#CFD5DF] dark:hover:border-[#343943] lg:w-[320px]"
+                    className="flex w-[310px] shrink-0 flex-col justify-between rounded-[12px] border border-[var(--landing-border)] bg-[var(--landing-surface)] p-5 text-left transition-colors duration-200 hover:border-[#CFD5DF] dark:hover:border-[#383E48] lg:w-[320px]"
                   >
                     <div>
                       <div className="mb-4 flex items-center justify-between">

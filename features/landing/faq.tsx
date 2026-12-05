@@ -68,8 +68,8 @@ export default function FAQ() {
                       key={faq.question}
                       className={`transition-colors duration-200 ${
                         isOpen
-                          ? "bg-[var(--landing-surface-subtle)]"
-                          : "hover:bg-[var(--landing-surface-subtle)]/60"
+                          ? "bg-[var(--landing-surface-elevated)]"
+                          : "hover:bg-[var(--landing-surface-elevated)]/65"
                       }`}
                     >
                       <button
@@ -152,13 +152,13 @@ export default function FAQ() {
               <div className="grid shrink-0 grid-cols-1 gap-2 min-[340px]:grid-cols-2 sm:flex sm:flex-nowrap sm:items-center sm:gap-3">
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center whitespace-nowrap rounded-lg bg-[#17181C] px-3 py-2 text-[12.5px] font-medium text-[#FAFAFB] transition-colors duration-200 hover:bg-[#263B63] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:bg-[#F1F1F3] dark:text-[#08090A] dark:hover:bg-white dark:focus-visible:ring-white/40 sm:min-h-[42px] sm:w-auto sm:px-5 sm:text-[14px]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center whitespace-nowrap rounded-lg bg-[#17181C] px-3 py-2 text-[12.5px] font-medium text-[#FAFAFB] transition-colors duration-200 hover:bg-[#263B63] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:bg-[#F5F7FA] dark:text-[#050607] dark:hover:bg-white dark:focus-visible:ring-white/40 sm:min-h-[42px] sm:w-auto sm:px-5 sm:text-[14px]"
                 >
                   Contact Support
                 </Link>
                 <Link
                   href="/#Home"
-                  className="group inline-flex min-h-[44px] w-full items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-[var(--landing-border)] bg-[var(--landing-surface-subtle)] px-3 py-2 text-[12.5px] font-medium text-[var(--landing-text-primary)] transition-colors duration-200 hover:border-[#C8CDD6] hover:bg-[var(--landing-surface-elevated)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:hover:border-[#383C46] dark:focus-visible:ring-white/40 sm:min-h-[42px] sm:w-auto sm:gap-1.5 sm:px-5 sm:text-[14px]"
+                  className="group inline-flex min-h-[44px] w-full items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-[var(--landing-border)] bg-[var(--landing-surface-subtle)] px-3 py-2 text-[12.5px] font-medium text-[var(--landing-text-primary)] transition-colors duration-200 hover:border-[#C8CDD6] hover:bg-[var(--landing-surface-elevated)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#263B63]/40 dark:hover:border-[#383E48] dark:focus-visible:ring-white/40 sm:min-h-[42px] sm:w-auto sm:gap-1.5 sm:px-5 sm:text-[14px]"
                 >
                   <span>Get Started Free</span>
                   <ArrowRight

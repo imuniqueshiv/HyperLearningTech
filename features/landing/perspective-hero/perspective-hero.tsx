@@ -68,7 +68,7 @@ export function PerspectiveHeroShell({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
-          <div className="absolute right-[-8%] top-[-120px] h-[520px] w-[720px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(38,59,99,0.065)_0%,transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(16,29,58,0.42)_0%,transparent_68%)]" />
+          <div className="absolute right-[-8%] top-[-120px] h-[520px] w-[720px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(38,59,99,0.065)_0%,transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(18,40,74,0.34)_0%,transparent_68%)]" />
         </div>
 
         {/* Server-rendered headline, value proposition, and CTAs */}
